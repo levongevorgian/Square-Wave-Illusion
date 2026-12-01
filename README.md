@@ -35,6 +35,12 @@ Seed 7 with the offset target reproduces the reference fitD and fitB plots: 0.04
 
 ![Rounded square-wave fits](results/figures/7_rounded_fits.png)
 
+### All models on one target
+
+`src/compare.py` puts every fit against the fixed target in one figure, using the saved results without refitting. The near-sine rounded fit (fitB) and the 32-segment free surface reach similar errors, while every square-ish shape (square-like, fitD) does worse.
+
+![All models against the fixed target](results/figures/8_fixed_target_comparison.png)
+
 ## Figures
 
 Read them in order:
@@ -46,6 +52,7 @@ Read them in order:
 5. `5_best_fit_N32.png`: the best fit, using 32 segments.
 6. `6_sensitivity.png`: whether the answer changes with resolution or settings.
 7. `7_rounded_fits.png`: the rounded square-wave model, fitD and fitB, under both targets.
+8. `8_fixed_target_comparison.png`: every model against the fixed target, side by side.
 
 Details are in [docs/RESULTS.md](docs/RESULTS.md), and the model is described in [docs/METHODS.md](docs/METHODS.md).
 
@@ -57,6 +64,7 @@ src/model.py             Geometry, shadows, lighting, renderer
 src/fit.py               Four model families and bounded fitting
 src/analyze.py           Refinement, dense scoring, sensitivity, figures 4-6
 src/fit_rounded.py       Rounded square-wave fits (fitD, fitB), figure 7
+src/compare.py           Fixed-target comparison of all models from saved results, figure 8
 src/demo.py              Explanatory figures 1-3 (no fitting)
 src/build_report.py      Optional PDF report
 tests/test_project.py    Physical checks, regression tests, and equivalence with the reference script
@@ -64,7 +72,7 @@ tests/fixtures/          The unchanged reference script for the rounded model
 run_all.py               Runs the pipeline
 notebook.ipynb           Walkthrough with saved outputs
 docs/                    Methods, results, limitations, and the PDF report
-results/figures/         The seven figures
+results/figures/         The eight figures
 results/data/            fits.json (raw searches), analysis.json (master record), rounded_fits.json (rounded model)
 ```
 

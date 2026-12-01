@@ -65,6 +65,10 @@ Numbers in this section come from `results/data/rounded_fits.json`. The model an
 
 **Comparing with the other families.** Only the fixed-target rows are comparable with the table above. fitB with the fixed target (0.02316) is close to the N=32 free surface (0.02110) and well below the N=16 free surface (0.04155). Part of that gap is resolution: the rounded surfaces have 100 vertices, while 16 straight segments cannot follow a curve more closely than their staircase allows.
 
+![All models against the fixed target](../results/figures/8_fixed_target_comparison.png)
+
+Figure 8 (`src/compare.py`, saved results only) places all seven fixed-target fits side by side. The surfaces with the lowest errors (free N=32 at 0.02110 and fitB at 0.02316) are both smooth, shallow corrugations; the two square-ish shapes (square-like at 0.14801 and fitD at 0.06885) are the worst non-flat fits. The vertex counts differ (16, 32, and 100), so the bar heights mix shape and resolution.
+
 **Identifiability.** With the offset target, the fitted minimum and light intensity trade off against each other. Across fitB seeds the fitted minimum ranged from 0.06 to 0.39 with errors between 0.0184 and 0.0211, so the minimum is weakly determined by the profile.
 
 ## Search status
