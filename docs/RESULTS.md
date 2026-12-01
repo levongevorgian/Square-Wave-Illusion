@@ -46,6 +46,27 @@ At fixed 15 samples per segment, raising the direction count from 16,384 to 32,7
 
 The sensitivity cases are warm-started, one-seed diagnostics. They do not exhaust the larger parameter spaces. The kappa60 case raises the permitted upper bound on kappa to 60; the fitted kappa itself is saved in the JSON.
 
+## Rounded square-wave model
+
+Numbers in this section come from `results/data/rounded_fits.json`. The model and settings are described in [METHODS.md](METHODS.md). fitD uses corner values 2 to 20; fitB lowers the corner bound to 0.5. The best of four seeds is shown, scored at 16,384 directions and 15 samples per segment.
+
+| Case | Target | Seed | Dense RMSE | MAE | R-squared | Corners (pos, neg) | Amplitude |
+|---|---|---:|---:|---:|---:|---|---:|
+| fitD | Offset | 47 | 0.04667 | 0.03586 | 0.9739 | 2.000, 2.017 | 0.139 |
+| fitB | Offset | 47 | 0.01835 | 0.01521 | 0.9960 | 1.262, 1.217 | 0.051 |
+| fitD | Fixed | 7 | 0.06885 | 0.05512 | 0.9605 | 2.000, 2.000 | 0.095 |
+| fitB | Fixed | 29 | 0.02316 | 0.01951 | 0.9955 | 1.266, 1.295 | 0.054 |
+
+![Rounded square-wave fits](../results/figures/7_rounded_fits.png)
+
+**Reproducing the reference plots.** Seed 7 with the offset target is the reference script's own run. Scored as that script scores it (4,096 directions, 300 luminance points), it gives 0.04698 for fitD and 0.02103 for fitB. The reference fitD and fitB plots report 0.0466 and 0.0203. The fitB corner bound is not recorded with its plot; 0.5 is the value that reproduces it, with target minimum 0.0646 and amplitude 0.0695.
+
+**The corner bound decides the shape.** In both fitD cases the corner value sits at its lower bound of 2. With the bound lowered, every run settles between 1.22 and 1.30, a near-sine shape, and the error falls by a factor of 2.5 to 3. Under the rounded model, the fitted surface is a shallow near-sine corrugation unless square-ish corners are imposed; imposing them costs accuracy.
+
+**Comparing with the other families.** Only the fixed-target rows are comparable with the table above. fitB with the fixed target (0.02316) is close to the N=32 free surface (0.02110) and well below the N=16 free surface (0.04155). Part of that gap is resolution: the rounded surfaces have 100 vertices, while 16 straight segments cannot follow a curve more closely than their staircase allows.
+
+**Identifiability.** With the offset target, the fitted minimum and light intensity trade off against each other. Across fitB seeds the fitted minimum ranged from 0.06 to 0.39 with errors between 0.0184 and 0.0211, so the minimum is weakly determined by the profile.
+
 ## Search status
 
 All three reference free-surface differential-evolution searches hit their iteration cap; the final selected local Powell refinements terminated successfully. A local stopping message is not a proof of global optimality. The three free runs share a fixed-shape initialization. Differences across seeds reflect search variability, not biological uncertainty or confidence intervals.
@@ -68,4 +89,5 @@ Alternative target profiles, other admissible shape classes, multiple illuminati
 
 - `results/data/fits.json`: all 12 reference searches, parameters, settings, timings, and solver messages.
 - `results/data/analysis.json`: refined candidates, dense evaluations, all seed reevaluations, sensitivity cases (including all N=32 heights and lighting), convergence values, and the software versions used.
-- `tests/test_project.py`: 15 physical/numerical checks and regression tests, including synthetic kappa recovery.
+- `results/data/rounded_fits.json`: all 16 rounded-model searches (two cases, two targets, four seeds), with both scorings and the selected fits.
+- `tests/test_project.py`: physical/numerical checks and regression tests, including synthetic kappa recovery and equivalence with the unchanged reference script in `tests/fixtures/`.

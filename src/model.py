@@ -152,6 +152,21 @@ def triangle_target(x, period=1.0, mean=1.0, contrast=0.6):
     return mean * (1 + contrast * (4 * np.abs(phase - 0.5) - 1))
 
 
+def rounded_wave(corner_pos=2.0, corner_neg=2.0, ratio=0.5, phase=0.0, vertices=100):
+    """Rounded square wave at evenly spaced vertices, peak height one.
+
+    The positive half-sine spans `ratio` of the period and the negative half
+    the rest. Each half is flattened by sign(w)*(1-(1-|w|)**corner), so larger
+    corner values give flatter tops; corner=1 with ratio=0.5 is a sine wave.
+    """
+    if not 0 < ratio < 1 or min(corner_pos, corner_neg) <= 0:
+        raise ValueError("Require 0<ratio<1 and positive corner values.")
+    u = (np.arange(vertices) / vertices + phase) % 1
+    w = np.where(u < ratio, np.sin(np.pi * u / ratio), -np.sin(np.pi * (u - ratio) / (1 - ratio)))
+    corner = np.where(u < ratio, corner_pos, corner_neg)
+    return np.sign(w) * (1 - (1 - np.abs(w)) ** corner)
+
+
 def example_surface(kind="sinusoid", segments=32, amplitude=0.12):
     phase = np.arange(segments) / segments
     if kind == "flat":

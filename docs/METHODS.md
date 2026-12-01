@@ -24,7 +24,7 @@ Visibility is binary at a sample point. Several samples are required because one
 
 Equal-weight Fibonacci sphere points approximate uniform solid-angle quadrature. This avoids the pole bias of uniform latitude-longitude sampling. Points are deterministic and approximately uniform; the integration is still approximate.
 
-A von Mises-Fisher density on the sphere is proportional to `exp(kappa * mu dot l)`. The mean direction mu is a unit vector with azimuth and elevation parameters. Kappa is a concentration, not a linear variance. At zero the distribution is uniform. The radiance profile is `R(l)=4*pi*f_vMF(l)` so sphere-average radiance is analytically one. Total incident angular radiance is fixed during fitting; there is no fitted brightness gain or offset.
+A von Mises-Fisher density on the sphere is proportional to `exp(kappa * mu dot l)`. The mean direction mu is a unit vector with azimuth and elevation parameters. Kappa is a concentration, not a linear variance. At zero the distribution is uniform. The radiance profile is `R(l)=4*pi*f_vMF(l)` so sphere-average radiance is analytically one. Total incident angular radiance is fixed during fitting; there is no fitted brightness gain or offset. The exception is the rounded square-wave model under the offset target, described below.
 
 The stable implementation uses `R(l)=[2*kappa/(1-exp(-2*kappa))]*exp(kappa*(mu dot l-1))`, with the uniform limit handled separately.
 
@@ -63,6 +63,23 @@ The selected candidate for each family is locally refined at 2,048 directions an
 
 Global free-surface searches reached their iteration limit; successful local termination does not establish a global minimum. Saved JSON records retain solver statuses. Report results as candidate fits under the documented bounds.
 
+## Rounded square-wave model
+
+Adapted from a reference script, kept unchanged in `tests/fixtures/reference_lambertian_fit.py`. Set `u=(x+phase) mod 1` at 100 evenly spaced vertices. The positive half uses `sin(pi*u/ratio)` and the negative half `-sin(pi*(u-ratio)/(1-ratio))`. Each half is flattened by `sign(w)*(1-(1-abs(w))**corner)` and scaled by the amplitude. Larger corner values give flatter tops; corner one with ratio 0.5 is a sine wave. Positive and negative halves have separate corner values.
+
+`src/fit_rounded.py` builds this surface and renders it with `src/model.py`. With 100 vertices and 3 samples per segment, the sample positions and the luminance sum are identical to the reference script's 300 luminance points; the tests check equality to 12 decimal places.
+
+Two cases differ only in the corner bounds: fitD uses 2 to 20; fitB uses 0.5 to 20. Other bounds follow the reference script: ratio 0.45 to 0.55, phase -0.1 to 0.1, amplitude 0.05 to 0.5, azimuth 0 to 180 degrees, elevation 5 to 85 degrees, kappa 0 to 40. Each case is fitted against two targets:
+
+| Target | Profile | Extra parameters | Objective |
+|---|---|---|---|
+| Offset | `lum_min + 2*abs((x mod 1)-0.5)`, peak-to-trough one | Light intensity 0.2 to 3, `lum_min` 0 to 1 | Squared error only |
+| Fixed | `T(x)` above, 0.4 to 1.6 | None; intensity fixed at one | Squared error plus the height/slope penalty above |
+
+No curvature penalty is used for the rounded model: its smoothness is set by the corner parameters, and a second-difference penalty at 100 vertices would penalize the corner sharpness being fitted.
+
+The optimizer follows the reference script: differential evolution from its starting point (corners 3, ratio 0.5, phase 0, amplitude 0.1, azimuth 45, elevation 45, kappa 10, intensity 1, minimum 0.5), at most 175 generations, population multiplier 5, tolerance 0.00001, no polishing, then Powell with at most 2,500 evaluations, at M=512 directions. Seeds are 7 (the reference script's) and 11, 29, and 47 (this project's). Each run is scored at 4,096 directions and 3 samples per segment, as in the reference script, and at 16,384 directions and 15 samples per segment, as for the other families. The lowest-objective seed per case and target is selected.
+
 ## Sensitivity checks
 
 Additional one-seed searches change one setting at a time: N=8, N=32, no curvature penalty, lambda=0.0001, or kappa upper bound 60. They are initialized from the reference free fit (periodically interpolated when N changes). They have at most 120 global generations. These are numerical diagnostics rather than exhaustive model comparisons or statistical tests.
@@ -73,7 +90,7 @@ For the selected reference free fit, vary light-direction counts from 1,024 to 3
 
 Adding a constant height changes no image, so mean height is fixed to zero. Reflecting the light direction across the XZ plane is indistinguishable for a Y-invariant surface in the exact integral; azimuth is restricted to one representative half-sphere. Finite sphere quadrature only approximates this symmetry. At kappa zero the mean direction is undefined in effect. Shape/light tradeoffs remain, so a low residual is not a unique 3D reconstruction.
 
-The nominal N+3 parameters in the instructor's outline include a redundant height offset; the implementation uses N-1+3 independent coordinates. Error measures and R-squared describe deterministic profile matching. They are not inferential statistics, confidence intervals, or evidence that observers use this model. Failure to find a fit would not prove that no physical explanation exists.
+A nominal count of N+3 parameters includes a redundant height offset; the implementation uses N-1+3 independent coordinates. Error measures and R-squared describe deterministic profile matching. They are not inferential statistics, confidence intervals, or evidence that observers use this model. Failure to find a fit would not prove that no physical explanation exists.
 
 ## References
 

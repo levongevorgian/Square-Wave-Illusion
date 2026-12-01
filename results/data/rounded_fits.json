@@ -1,0 +1,1297 @@
+{
+  "config": {
+    "segments": 16,
+    "directions": 1024,
+    "samples_per_segment": 3,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "maxiter": 160,
+    "popsize": 7,
+    "curvature_weight": 1e-05,
+    "height_bound": 0.25,
+    "slope_bound": 6.0,
+    "target_mean": 1.0,
+    "target_contrast": 0.6,
+    "azimuth_bounds": [
+      0.0,
+      180.0
+    ],
+    "elevation_bounds": [
+      5.0,
+      85.0
+    ],
+    "kappa_bounds": [
+      0.0,
+      30.0
+    ],
+    "rounded": {
+      "vertices": 100,
+      "samples_per_segment": 3,
+      "directions": 512,
+      "seeds": [
+        7,
+        11,
+        29,
+        47
+      ],
+      "maxiter": 175,
+      "popsize": 5,
+      "tol": 1e-05,
+      "powell_maxfev": 2500,
+      "corner_bounds": {
+        "fitD": [
+          2.0,
+          20.0
+        ],
+        "fitB": [
+          0.5,
+          20.0
+        ]
+      },
+      "ratio_bounds": [
+        0.45,
+        0.55
+      ],
+      "phase_bounds": [
+        -0.1,
+        0.1
+      ],
+      "amplitude_bounds": [
+        0.05,
+        0.5
+      ],
+      "kappa_bounds": [
+        0.0,
+        40.0
+      ],
+      "intensity_bounds": [
+        0.2,
+        3.0
+      ],
+      "minimum_bounds": [
+        0.0,
+        1.0
+      ],
+      "lum_amplitude": 1.0,
+      "initial": {
+        "corner": 3.0,
+        "ratio": 0.5,
+        "phase": 0.0,
+        "amplitude": 0.1,
+        "azimuth": 45.0,
+        "elevation": 45.0,
+        "kappa": 10.0,
+        "intensity": 1.0,
+        "minimum": 0.5
+      }
+    }
+  },
+  "status": "complete",
+  "runs": [
+    {
+      "case": "fitD",
+      "target": "offset",
+      "seed": 7,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.000066312264454,
+        2.000145725867067,
+        0.5277649012707438,
+        0.05445541493516001,
+        0.13466353634195158,
+        167.24031708752491,
+        32.96782398315646,
+        6.902651138624689,
+        0.3173224162157223,
+        0.004333302066699795
+      ],
+      "named_parameters": {
+        "corner_pos": 2.000066312264454,
+        "corner_neg": 2.000145725867067,
+        "wave_ratio": 0.5277649012707438,
+        "wave_phase": 0.05445541493516001,
+        "wave_amp": 0.13466353634195158,
+        "azimuth_deg": 167.24031708752491,
+        "elevation_deg": 32.96782398315646,
+        "kappa": 6.902651138624689,
+        "light_intensity": 0.3173224162157223,
+        "lum_min": 0.004333302066699795
+      },
+      "objective": 0.0022289636706567615,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.04697928652771109,
+        "mae": 0.03553770431155304,
+        "max_abs_error": 0.12523176037716377,
+        "mean_luminance": 0.5028827583391758,
+        "sampled_Michelson_contrast": 0.932012729438989,
+        "r_squared": 0.9735141825007223,
+        "max_abs_height": 0.1404442219125604,
+        "max_abs_slope": 1.6971183370518894
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.046991797056779964,
+        "mae": 0.03556619408287906,
+        "max_abs_error": 0.12790276563802871,
+        "mean_luminance": 0.5028982194933413,
+        "sampled_Michelson_contrast": 0.9320864835425273,
+        "r_squared": 0.973501205003524,
+        "max_abs_height": 0.1404442219125604,
+        "max_abs_slope": 1.6971183370518894
+      },
+      "seconds": 5.780865625012666
+    },
+    {
+      "case": "fitD",
+      "target": "offset",
+      "seed": 11,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.000047926945433,
+        2.0050228264942787,
+        0.5410216721766725,
+        0.06696317692623698,
+        0.1448638212924286,
+        122.11708749031341,
+        18.85492618536633,
+        13.81480921941046,
+        0.4887909152482917,
+        6.610696135189611e-05
+      ],
+      "named_parameters": {
+        "corner_pos": 2.000047926945433,
+        "corner_neg": 2.0050228264942787,
+        "wave_ratio": 0.5410216721766725,
+        "wave_phase": 0.06696317692623698,
+        "wave_amp": 0.1448638212924286,
+        "azimuth_deg": 122.11708749031341,
+        "elevation_deg": 18.85492618536633,
+        "kappa": 13.81480921941046,
+        "light_intensity": 0.4887909152482917,
+        "lum_min": 6.610696135189611e-05
+      },
+      "objective": 0.002360324813403849,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.04669939118533678,
+        "mae": 0.03522687686683141,
+        "max_abs_error": 0.12724874918092244,
+        "mean_luminance": 0.4995983437850373,
+        "sampled_Michelson_contrast": 0.9221427423492382,
+        "r_squared": 0.9738288391923241,
+        "max_abs_height": 0.1540242157342751,
+        "max_abs_slope": 1.8751095627771017
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.0466996069646327,
+        "mae": 0.035034876688129844,
+        "max_abs_error": 0.12990730052137778,
+        "mean_luminance": 0.49959971136590914,
+        "sampled_Michelson_contrast": 0.921947207134897,
+        "r_squared": 0.9738297139872331,
+        "max_abs_height": 0.1540242157342751,
+        "max_abs_slope": 1.8751095627771017
+      },
+      "seconds": 5.732752041018102
+    },
+    {
+      "case": "fitD",
+      "target": "offset",
+      "seed": 29,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.000066312264454,
+        2.001003489762925,
+        0.5351151726972937,
+        0.06081886824144802,
+        0.1382517445155864,
+        144.8647949151763,
+        26.50369007554473,
+        7.295260854182818,
+        0.37497586410158285,
+        0.0010478953333692281
+      ],
+      "named_parameters": {
+        "corner_pos": 2.000066312264454,
+        "corner_neg": 2.001003489762925,
+        "wave_ratio": 0.5351151726972937,
+        "wave_phase": 0.06081886824144802,
+        "wave_amp": 0.1382517445155864,
+        "azimuth_deg": 144.8647949151763,
+        "elevation_deg": 26.50369007554473,
+        "kappa": 7.295260854182818,
+        "light_intensity": 0.37497586410158285,
+        "lum_min": 0.0010478953333692281
+      },
+      "objective": 0.0022362498682414523,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.04659589679565156,
+        "mae": 0.03537091995669805,
+        "max_abs_error": 0.1256565167460456,
+        "mean_luminance": 0.5011294878186995,
+        "sampled_Michelson_contrast": 0.9211115782327509,
+        "r_squared": 0.9739447108088549,
+        "max_abs_height": 0.14575480933764534,
+        "max_abs_slope": 1.794683963468825
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.046604489732528544,
+        "mae": 0.03528595450324135,
+        "max_abs_error": 0.1283181377694792,
+        "mean_luminance": 0.5011012043399538,
+        "sampled_Michelson_contrast": 0.9212441508274071,
+        "r_squared": 0.9739362121056248,
+        "max_abs_height": 0.14575480933764534,
+        "max_abs_slope": 1.794683963468825
+      },
+      "seconds": 5.6284244999988005
+    },
+    {
+      "case": "fitD",
+      "target": "offset",
+      "seed": 47,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.00025466276805,
+        2.0169984772875225,
+        0.537378569535837,
+        0.06322258805910803,
+        0.13853618269327375,
+        174.53866672537623,
+        30.161903528743487,
+        5.4453811405269965,
+        0.3479345162605326,
+        0.0004992016845948361
+      ],
+      "named_parameters": {
+        "corner_pos": 2.00025466276805,
+        "corner_neg": 2.0169984772875225,
+        "wave_ratio": 0.537378569535837,
+        "wave_phase": 0.06322258805910803,
+        "wave_amp": 0.13853618269327375,
+        "azimuth_deg": 174.53866672537623,
+        "elevation_deg": 30.161903528743487,
+        "kappa": 5.4453811405269965,
+        "light_intensity": 0.3479345162605326,
+        "lum_min": 0.0004992016845948361
+      },
+      "objective": 0.0022010914445636564,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.04662140619645514,
+        "mae": 0.035786168271690386,
+        "max_abs_error": 0.12358422281837167,
+        "mean_luminance": 0.5002401638472126,
+        "sampled_Michelson_contrast": 0.9211673942740304,
+        "r_squared": 0.9739161745300496,
+        "max_abs_height": 0.14645321338473838,
+        "max_abs_slope": 1.7726378374518397
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.046670254396597985,
+        "mae": 0.03586014970847728,
+        "max_abs_error": 0.12625770467618957,
+        "mean_luminance": 0.5002534139560454,
+        "sampled_Michelson_contrast": 0.9210904311848496,
+        "r_squared": 0.9738626017881962,
+        "max_abs_height": 0.14645321338473838,
+        "max_abs_slope": 1.7726378374518397
+      },
+      "seconds": 5.806212208000943
+    },
+    {
+      "case": "fitD",
+      "target": "fixed",
+      "seed": 7,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.0000261266979553,
+        2.000100623994019,
+        0.5320202335027355,
+        0.04947315211680228,
+        0.09461117757179907,
+        178.91615494789738,
+        11.710900559896615,
+        2.009600895976032
+      ],
+      "named_parameters": {
+        "corner_pos": 2.0000261266979553,
+        "corner_neg": 2.000100623994019,
+        "wave_ratio": 0.5320202335027355,
+        "wave_phase": 0.04947315211680228,
+        "wave_amp": 0.09461117757179907,
+        "azimuth_deg": 178.91615494789738,
+        "elevation_deg": 11.710900559896615,
+        "kappa": 2.009600895976032
+      },
+      "objective": 0.0047238334529164545,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.06881595476360548,
+        "mae": 0.05514153303781562,
+        "max_abs_error": 0.16370911116808695,
+        "mean_luminance": 0.9963050888403779,
+        "sampled_Michelson_contrast": 0.6585832018216266,
+        "r_squared": 0.9605346157326998,
+        "max_abs_height": 0.09929669864025673,
+        "max_abs_slope": 1.2221607691825676
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.06884691725962545,
+        "mae": 0.05512283987897858,
+        "max_abs_error": 0.16691801888214264,
+        "mean_luminance": 0.9963015600788581,
+        "sampled_Michelson_contrast": 0.6589293296624495,
+        "r_squared": 0.9605007796445495,
+        "max_abs_height": 0.09929669864025673,
+        "max_abs_slope": 1.2221607691825676
+      },
+      "seconds": 4.667553209001198
+    },
+    {
+      "case": "fitD",
+      "target": "fixed",
+      "seed": 11,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.000013652101016,
+        2.0002638641983683,
+        0.5299761026770407,
+        0.04794761555869416,
+        0.09266790207881628,
+        178.17690794459932,
+        11.586306224894727,
+        2.0317551976721475
+      ],
+      "named_parameters": {
+        "corner_pos": 2.000013652101016,
+        "corner_neg": 2.0002638641983683,
+        "wave_ratio": 0.5299761026770407,
+        "wave_phase": 0.04794761555869416,
+        "wave_amp": 0.09266790207881628,
+        "azimuth_deg": 178.17690794459932,
+        "elevation_deg": 11.586306224894727,
+        "kappa": 2.0317551976721475
+      },
+      "objective": 0.004728407512312832,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.06881590620281738,
+        "mae": 0.05508428511701261,
+        "max_abs_error": 0.16192756475949677,
+        "mean_luminance": 0.9971452090792654,
+        "sampled_Michelson_contrast": 0.6582464718071991,
+        "r_squared": 0.9605346714311056,
+        "max_abs_height": 0.09696289210343072,
+        "max_abs_slope": 1.182367336910023
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.06882613748165996,
+        "mae": 0.055020987965311914,
+        "max_abs_error": 0.16513829261045743,
+        "mean_luminance": 0.9971542107624707,
+        "sampled_Michelson_contrast": 0.6586528299490091,
+        "r_squared": 0.9605246198161767,
+        "max_abs_height": 0.09696289210343072,
+        "max_abs_slope": 1.182367336910023
+      },
+      "seconds": 4.587397333991248
+    },
+    {
+      "case": "fitD",
+      "target": "fixed",
+      "seed": 29,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.0000708832618925,
+        2.000066312264454,
+        0.5355425695917408,
+        0.05332652479952575,
+        0.09551490611929615,
+        176.41251570738504,
+        11.79422024559139,
+        1.9976609669896321
+      ],
+      "named_parameters": {
+        "corner_pos": 2.0000708832618925,
+        "corner_neg": 2.000066312264454,
+        "wave_ratio": 0.5355425695917408,
+        "wave_phase": 0.05332652479952575,
+        "wave_amp": 0.09551490611929615,
+        "azimuth_deg": 176.41251570738504,
+        "elevation_deg": 11.79422024559139,
+        "kappa": 1.9976609669896321
+      },
+      "objective": 0.004740883053087106,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.06886818805323983,
+        "mae": 0.05522370929185468,
+        "max_abs_error": 0.1621148867755816,
+        "mean_luminance": 0.9964482127924897,
+        "sampled_Michelson_contrast": 0.659376009291359,
+        "r_squared": 0.9604746822714088,
+        "max_abs_height": 0.10076469422873036,
+        "max_abs_slope": 1.2256197790085144
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.06886784572666141,
+        "mae": 0.055117580160317155,
+        "max_abs_error": 0.16531694942447883,
+        "mean_luminance": 0.9964427657885159,
+        "sampled_Michelson_contrast": 0.6596135932914063,
+        "r_squared": 0.9604767616112048,
+        "max_abs_height": 0.10076469422873036,
+        "max_abs_slope": 1.2256197790085144
+      },
+      "seconds": 4.955239417031407
+    },
+    {
+      "case": "fitD",
+      "target": "fixed",
+      "seed": 47,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.000066312264454,
+        2.00006008320331,
+        0.5338078661286618,
+        0.05220842423905216,
+        0.09677025407148362,
+        179.99996216149455,
+        11.883984354145065,
+        1.9798144507834974
+      ],
+      "named_parameters": {
+        "corner_pos": 2.000066312264454,
+        "corner_neg": 2.00006008320331,
+        "wave_ratio": 0.5338078661286618,
+        "wave_phase": 0.05220842423905216,
+        "wave_amp": 0.09677025407148362,
+        "azimuth_deg": 179.99996216149455,
+        "elevation_deg": 11.883984354145065,
+        "kappa": 1.9798144507834974
+      },
+      "objective": 0.004733905322196456,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.0688999018252166,
+        "mae": 0.055340483358453305,
+        "max_abs_error": 0.16329357796957933,
+        "mean_luminance": 0.9959671796900219,
+        "sampled_Michelson_contrast": 0.6604151315306015,
+        "r_squared": 0.9604382711049007,
+        "max_abs_height": 0.10183020896868662,
+        "max_abs_slope": 1.2454266345562792
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.06888949452219405,
+        "mae": 0.055319481705589965,
+        "max_abs_error": 0.16649611340187742,
+        "mean_luminance": 0.995977481165956,
+        "sampled_Michelson_contrast": 0.6611328264280155,
+        "r_squared": 0.960451909229588,
+        "max_abs_height": 0.10183020896868662,
+        "max_abs_slope": 1.2454266345562792
+      },
+      "seconds": 5.06556375004584
+    },
+    {
+      "case": "fitB",
+      "target": "offset",
+      "seed": 7,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.286825513437787,
+        1.292166706092983,
+        0.5067250783572841,
+        0.013929405895860152,
+        0.06949702204222788,
+        173.83399544902878,
+        28.233748959220417,
+        15.816432456310983,
+        0.3331385863483869,
+        0.06456278882109845
+      ],
+      "named_parameters": {
+        "corner_pos": 1.286825513437787,
+        "corner_neg": 1.292166706092983,
+        "wave_ratio": 0.5067250783572841,
+        "wave_phase": 0.013929405895860152,
+        "wave_amp": 0.06949702204222788,
+        "azimuth_deg": 173.83399544902878,
+        "elevation_deg": 28.233748959220417,
+        "kappa": 15.816432456310983,
+        "light_intensity": 0.3331385863483869,
+        "lum_min": 0.06456278882109845
+      },
+      "objective": 0.000448082785173262,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.021026185188665305,
+        "mae": 0.01740955417040802,
+        "max_abs_error": 0.05980727577183309,
+        "mean_luminance": 0.56452548039779,
+        "sampled_Michelson_contrast": 0.7889281073079997,
+        "r_squared": 0.9946945586395496,
+        "max_abs_height": 0.0701134181788577,
+        "max_abs_slope": 0.5637165384302457
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.021048061604607742,
+        "mae": 0.017385080803932397,
+        "max_abs_error": 0.06217446509638003,
+        "mean_luminance": 0.5645139385916528,
+        "sampled_Michelson_contrast": 0.7891458205636506,
+        "r_squared": 0.9946837397811343,
+        "max_abs_height": 0.0701134181788577,
+        "max_abs_slope": 0.5637165384302457
+      },
+      "seconds": 5.899891624983866
+    },
+    {
+      "case": "fitB",
+      "target": "offset",
+      "seed": 11,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2640291239013566,
+        1.2663273336978635,
+        0.5036945663597304,
+        0.009348421167093012,
+        0.05954547297966595,
+        164.75135010039574,
+        26.550803292875024,
+        20.702317699500192,
+        0.36631999526021686,
+        0.10228819079521698
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2640291239013566,
+        "corner_neg": 1.2663273336978635,
+        "wave_ratio": 0.5036945663597304,
+        "wave_phase": 0.009348421167093012,
+        "wave_amp": 0.05954547297966595,
+        "azimuth_deg": 164.75135010039574,
+        "elevation_deg": 26.550803292875024,
+        "kappa": 20.702317699500192,
+        "light_intensity": 0.36631999526021686,
+        "lum_min": 0.10228819079521698
+      },
+      "objective": 0.000387582164515222,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.01947782502499451,
+        "mae": 0.01625973050737953,
+        "max_abs_error": 0.05477854150044248,
+        "mean_luminance": 0.6023942896710044,
+        "sampled_Michelson_contrast": 0.7462343332512074,
+        "r_squared": 0.9954471696395324,
+        "max_abs_height": 0.059835981052482314,
+        "max_abs_slope": 0.4723014826945693
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.019556236978556362,
+        "mae": 0.01629636647976843,
+        "max_abs_error": 0.057696491306486575,
+        "mean_luminance": 0.6023625731268822,
+        "sampled_Michelson_contrast": 0.7463651863043878,
+        "r_squared": 0.9954106349839914,
+        "max_abs_height": 0.059835981052482314,
+        "max_abs_slope": 0.4723014826945693
+      },
+      "seconds": 5.739770582993515
+    },
+    {
+      "case": "fitB",
+      "target": "offset",
+      "seed": 29,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2669480116838006,
+        1.2491484530346784,
+        0.5071850620177574,
+        0.012989637077405204,
+        0.05967780940107789,
+        163.65950981549625,
+        27.08303769580848,
+        9.2936952813892,
+        0.4448532969407436,
+        0.21852447842884903
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2669480116838006,
+        "corner_neg": 1.2491484530346784,
+        "wave_ratio": 0.5071850620177574,
+        "wave_phase": 0.012989637077405204,
+        "wave_amp": 0.05967780940107789,
+        "azimuth_deg": 163.65950981549625,
+        "elevation_deg": 27.08303769580848,
+        "kappa": 9.2936952813892,
+        "light_intensity": 0.4448532969407436,
+        "lum_min": 0.21852447842884903
+      },
+      "objective": 0.00036706751037572665,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.01923398989036124,
+        "mae": 0.016000764945860144,
+        "max_abs_error": 0.05906291157456467,
+        "mean_luminance": 0.7185942467452412,
+        "sampled_Michelson_contrast": 0.6304860712611451,
+        "r_squared": 0.9955604462812712,
+        "max_abs_height": 0.0603534680332081,
+        "max_abs_slope": 0.4708187027664305
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.019294945166771667,
+        "mae": 0.016037798931260557,
+        "max_abs_error": 0.06150928683585821,
+        "mean_luminance": 0.7185833545589042,
+        "sampled_Michelson_contrast": 0.6310253592479932,
+        "r_squared": 0.9955324531498297,
+        "max_abs_height": 0.0603534680332081,
+        "max_abs_slope": 0.4708187027664305
+      },
+      "seconds": 6.950058791961055
+    },
+    {
+      "case": "fitB",
+      "target": "offset",
+      "seed": 47,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2624805450883338,
+        1.216536728089766,
+        0.5107966973725466,
+        0.014799767492360998,
+        0.051246729018020284,
+        160.3321737589188,
+        22.670550118904643,
+        5.691257850048968,
+        0.6305076962329732,
+        0.3859449600487861
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2624805450883338,
+        "corner_neg": 1.216536728089766,
+        "wave_ratio": 0.5107966973725466,
+        "wave_phase": 0.014799767492360998,
+        "wave_amp": 0.051246729018020284,
+        "azimuth_deg": 160.3321737589188,
+        "elevation_deg": 22.670550118904643,
+        "kappa": 5.691257850048968,
+        "light_intensity": 0.6305076962329732,
+        "lum_min": 0.3859449600487861
+      },
+      "objective": 0.0003446307406363834,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.018267118490902772,
+        "mae": 0.015135733824145925,
+        "max_abs_error": 0.055739131598648406,
+        "mean_luminance": 0.8865112308924902,
+        "sampled_Michelson_contrast": 0.510629956654818,
+        "r_squared": 0.9959955706098322,
+        "max_abs_height": 0.05220006182593472,
+        "max_abs_slope": 0.39761729602854434
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.01835017371662406,
+        "mae": 0.015210933980409083,
+        "max_abs_error": 0.05941228352359107,
+        "mean_luminance": 0.8865166713456729,
+        "sampled_Michelson_contrast": 0.5108271073798537,
+        "r_squared": 0.9959592463112745,
+        "max_abs_height": 0.05220006182593472,
+        "max_abs_slope": 0.39761729602854434
+      },
+      "seconds": 5.7730712500051595
+    },
+    {
+      "case": "fitB",
+      "target": "fixed",
+      "seed": 7,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2832598174019463,
+        1.252685476296632,
+        0.514452932564488,
+        0.02058137184958755,
+        0.058304803364367996,
+        137.58674077858618,
+        12.418951923967576,
+        5.6608863502808795
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2832598174019463,
+        "corner_neg": 1.252685476296632,
+        "wave_ratio": 0.514452932564488,
+        "wave_phase": 0.02058137184958755,
+        "wave_amp": 0.058304803364367996,
+        "azimuth_deg": 137.58674077858618,
+        "elevation_deg": 12.418951923967576,
+        "kappa": 5.6608863502808795
+      },
+      "objective": 0.0005098068891454409,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.02305528646052595,
+        "mae": 0.019157026788770234,
+        "max_abs_error": 0.06930045484011393,
+        "mean_luminance": 1.0003284477464014,
+        "sampled_Michelson_contrast": 0.5404600819187297,
+        "r_squared": 0.9955702511741334,
+        "max_abs_height": 0.059607180760684844,
+        "max_abs_slope": 0.46789290486657176
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.02309696483230228,
+        "mae": 0.01917274119214335,
+        "max_abs_error": 0.07218979350913801,
+        "mean_luminance": 1.0003305370082047,
+        "sampled_Michelson_contrast": 0.5413248759371546,
+        "r_squared": 0.9955544105595248,
+        "max_abs_height": 0.059607180760684844,
+        "max_abs_slope": 0.46789290486657176
+      },
+      "seconds": 4.73580295802094
+    },
+    {
+      "case": "fitB",
+      "target": "fixed",
+      "seed": 11,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2858177704494675,
+        1.2393115543560906,
+        0.5154183650450649,
+        0.022343719336071557,
+        0.05935938245065803,
+        147.11536600884443,
+        11.356406125423256,
+        4.263075268073358
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2858177704494675,
+        "corner_neg": 1.2393115543560906,
+        "wave_ratio": 0.5154183650450649,
+        "wave_phase": 0.022343719336071557,
+        "wave_amp": 0.05935938245065803,
+        "azimuth_deg": 147.11536600884443,
+        "elevation_deg": 11.356406125423256,
+        "kappa": 4.263075268073358
+      },
+      "objective": 0.0005289638326872921,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.023194671358355262,
+        "mae": 0.019129175437237637,
+        "max_abs_error": 0.06839297087389973,
+        "mean_luminance": 0.9999697093797287,
+        "sampled_Michelson_contrast": 0.5376058465592147,
+        "r_squared": 0.9955165275727079,
+        "max_abs_height": 0.06083817963408497,
+        "max_abs_slope": 0.4716122571832555
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.023270468567213733,
+        "mae": 0.019208477467214474,
+        "max_abs_error": 0.0719625398770789,
+        "mean_luminance": 1.0000070069294584,
+        "sampled_Michelson_contrast": 0.5382285543306597,
+        "r_squared": 0.9954873694163983,
+        "max_abs_height": 0.06083817963408497,
+        "max_abs_slope": 0.4716122571832555
+      },
+      "seconds": 4.586227457970381
+    },
+    {
+      "case": "fitB",
+      "target": "fixed",
+      "seed": 29,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2656955334057436,
+        1.2945006048553385,
+        0.5083509840753174,
+        0.01424416332911993,
+        0.054257173463961084,
+        123.609663541797,
+        14.474667834846919,
+        13.89418887847411
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2656955334057436,
+        "corner_neg": 1.2945006048553385,
+        "wave_ratio": 0.5083509840753174,
+        "wave_phase": 0.01424416332911993,
+        "wave_amp": 0.054257173463961084,
+        "azimuth_deg": 123.609663541797,
+        "elevation_deg": 14.474667834846919,
+        "kappa": 13.89418887847411
+      },
+      "objective": 0.00044364629762534897,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.023019748710988688,
+        "mae": 0.019431143969806913,
+        "max_abs_error": 0.06701991953682396,
+        "mean_luminance": 1.0000071566038715,
+        "sampled_Michelson_contrast": 0.5546945080121202,
+        "r_squared": 0.9955838968061047,
+        "max_abs_height": 0.05475631851625264,
+        "max_abs_slope": 0.43837041545419897
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.023156934694154353,
+        "mae": 0.019509241684538443,
+        "max_abs_error": 0.0731436869142521,
+        "mean_luminance": 1.0000061749391171,
+        "sampled_Michelson_contrast": 0.5550313009573339,
+        "r_squared": 0.9955312951853915,
+        "max_abs_height": 0.05475631851625264,
+        "max_abs_slope": 0.43837041545419897
+      },
+      "seconds": 4.539887708961032
+    },
+    {
+      "case": "fitB",
+      "target": "fixed",
+      "seed": 47,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2653106168662092,
+        1.2958002561071371,
+        0.5077335799651886,
+        0.013611812036351756,
+        0.053731288341530764,
+        123.1657343480853,
+        14.54388229039455,
+        14.792824349248953
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2653106168662092,
+        "corner_neg": 1.2958002561071371,
+        "wave_ratio": 0.5077335799651886,
+        "wave_phase": 0.013611812036351756,
+        "wave_amp": 0.053731288341530764,
+        "azimuth_deg": 123.1657343480853,
+        "elevation_deg": 14.54388229039455,
+        "kappa": 14.792824349248953
+      },
+      "objective": 0.0004448450165644837,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.0230005183226925,
+        "mae": 0.019350346168181796,
+        "max_abs_error": 0.06691585546751644,
+        "mean_luminance": 0.9997641204472313,
+        "sampled_Michelson_contrast": 0.5553629460313413,
+        "r_squared": 0.995591272030597,
+        "max_abs_height": 0.054172714592857156,
+        "max_abs_slope": 0.4338560062826891
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.02315807461093596,
+        "mae": 0.01950659791580072,
+        "max_abs_error": 0.0729699369330099,
+        "mean_luminance": 0.999820106272968,
+        "sampled_Michelson_contrast": 0.5556333465042371,
+        "r_squared": 0.9955308552241398,
+        "max_abs_height": 0.054172714592857156,
+        "max_abs_slope": 0.4338560062826891
+      },
+      "seconds": 4.517036292003468
+    }
+  ],
+  "selected_fits": [
+    {
+      "case": "fitD",
+      "target": "offset",
+      "seed": 47,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.00025466276805,
+        2.0169984772875225,
+        0.537378569535837,
+        0.06322258805910803,
+        0.13853618269327375,
+        174.53866672537623,
+        30.161903528743487,
+        5.4453811405269965,
+        0.3479345162605326,
+        0.0004992016845948361
+      ],
+      "named_parameters": {
+        "corner_pos": 2.00025466276805,
+        "corner_neg": 2.0169984772875225,
+        "wave_ratio": 0.537378569535837,
+        "wave_phase": 0.06322258805910803,
+        "wave_amp": 0.13853618269327375,
+        "azimuth_deg": 174.53866672537623,
+        "elevation_deg": 30.161903528743487,
+        "kappa": 5.4453811405269965,
+        "light_intensity": 0.3479345162605326,
+        "lum_min": 0.0004992016845948361
+      },
+      "objective": 0.0022010914445636564,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.04662140619645514,
+        "mae": 0.035786168271690386,
+        "max_abs_error": 0.12358422281837167,
+        "mean_luminance": 0.5002401638472126,
+        "sampled_Michelson_contrast": 0.9211673942740304,
+        "r_squared": 0.9739161745300496,
+        "max_abs_height": 0.14645321338473838,
+        "max_abs_slope": 1.7726378374518397
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.046670254396597985,
+        "mae": 0.03586014970847728,
+        "max_abs_error": 0.12625770467618957,
+        "mean_luminance": 0.5002534139560454,
+        "sampled_Michelson_contrast": 0.9210904311848496,
+        "r_squared": 0.9738626017881962,
+        "max_abs_height": 0.14645321338473838,
+        "max_abs_slope": 1.7726378374518397
+      },
+      "seconds": 5.806212208000943
+    },
+    {
+      "case": "fitB",
+      "target": "offset",
+      "seed": 47,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2624805450883338,
+        1.216536728089766,
+        0.5107966973725466,
+        0.014799767492360998,
+        0.051246729018020284,
+        160.3321737589188,
+        22.670550118904643,
+        5.691257850048968,
+        0.6305076962329732,
+        0.3859449600487861
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2624805450883338,
+        "corner_neg": 1.216536728089766,
+        "wave_ratio": 0.5107966973725466,
+        "wave_phase": 0.014799767492360998,
+        "wave_amp": 0.051246729018020284,
+        "azimuth_deg": 160.3321737589188,
+        "elevation_deg": 22.670550118904643,
+        "kappa": 5.691257850048968,
+        "light_intensity": 0.6305076962329732,
+        "lum_min": 0.3859449600487861
+      },
+      "objective": 0.0003446307406363834,
+      "selected_candidate": "final Powell refinement",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 8800,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.018267118490902772,
+        "mae": 0.015135733824145925,
+        "max_abs_error": 0.055739131598648406,
+        "mean_luminance": 0.8865112308924902,
+        "sampled_Michelson_contrast": 0.510629956654818,
+        "r_squared": 0.9959955706098322,
+        "max_abs_height": 0.05220006182593472,
+        "max_abs_slope": 0.39761729602854434
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.01835017371662406,
+        "mae": 0.015210933980409083,
+        "max_abs_error": 0.05941228352359107,
+        "mean_luminance": 0.8865166713456729,
+        "sampled_Michelson_contrast": 0.5108271073798537,
+        "r_squared": 0.9959592463112745,
+        "max_abs_height": 0.05220006182593472,
+        "max_abs_slope": 0.39761729602854434
+      },
+      "seconds": 5.7730712500051595
+    },
+    {
+      "case": "fitD",
+      "target": "fixed",
+      "seed": 7,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "parameters": [
+        2.0000261266979553,
+        2.000100623994019,
+        0.5320202335027355,
+        0.04947315211680228,
+        0.09461117757179907,
+        178.91615494789738,
+        11.710900559896615,
+        2.009600895976032
+      ],
+      "named_parameters": {
+        "corner_pos": 2.0000261266979553,
+        "corner_neg": 2.000100623994019,
+        "wave_ratio": 0.5320202335027355,
+        "wave_phase": 0.04947315211680228,
+        "wave_amp": 0.09461117757179907,
+        "azimuth_deg": 178.91615494789738,
+        "elevation_deg": 11.710900559896615,
+        "kappa": 2.009600895976032
+      },
+      "objective": 0.0047238334529164545,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.06881595476360548,
+        "mae": 0.05514153303781562,
+        "max_abs_error": 0.16370911116808695,
+        "mean_luminance": 0.9963050888403779,
+        "sampled_Michelson_contrast": 0.6585832018216266,
+        "r_squared": 0.9605346157326998,
+        "max_abs_height": 0.09929669864025673,
+        "max_abs_slope": 1.2221607691825676
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.06884691725962545,
+        "mae": 0.05512283987897858,
+        "max_abs_error": 0.16691801888214264,
+        "mean_luminance": 0.9963015600788581,
+        "sampled_Michelson_contrast": 0.6589293296624495,
+        "r_squared": 0.9605007796445495,
+        "max_abs_height": 0.09929669864025673,
+        "max_abs_slope": 1.2221607691825676
+      },
+      "seconds": 4.667553209001198
+    },
+    {
+      "case": "fitB",
+      "target": "fixed",
+      "seed": 29,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "parameters": [
+        1.2656955334057436,
+        1.2945006048553385,
+        0.5083509840753174,
+        0.01424416332911993,
+        0.054257173463961084,
+        123.609663541797,
+        14.474667834846919,
+        13.89418887847411
+      ],
+      "named_parameters": {
+        "corner_pos": 1.2656955334057436,
+        "corner_neg": 1.2945006048553385,
+        "wave_ratio": 0.5083509840753174,
+        "wave_phase": 0.01424416332911993,
+        "wave_amp": 0.054257173463961084,
+        "azimuth_deg": 123.609663541797,
+        "elevation_deg": 14.474667834846919,
+        "kappa": 13.89418887847411
+      },
+      "objective": 0.00044364629762534897,
+      "selected_candidate": "differential evolution",
+      "global_optimizer_message": "Maximum number of iterations has been exceeded.",
+      "global_evaluations": 7040,
+      "coarse_validation": {
+        "directions": 4096,
+        "samples_per_segment": 3,
+        "rmse": 0.023019748710988688,
+        "mae": 0.019431143969806913,
+        "max_abs_error": 0.06701991953682396,
+        "mean_luminance": 1.0000071566038715,
+        "sampled_Michelson_contrast": 0.5546945080121202,
+        "r_squared": 0.9955838968061047,
+        "max_abs_height": 0.05475631851625264,
+        "max_abs_slope": 0.43837041545419897
+      },
+      "evaluation_metrics": {
+        "directions": 16384,
+        "samples_per_segment": 15,
+        "rmse": 0.023156934694154353,
+        "mae": 0.019509241684538443,
+        "max_abs_error": 0.0731436869142521,
+        "mean_luminance": 1.0000061749391171,
+        "sampled_Michelson_contrast": 0.5550313009573339,
+        "r_squared": 0.9955312951853915,
+        "max_abs_height": 0.05475631851625264,
+        "max_abs_slope": 0.43837041545419897
+      },
+      "seconds": 4.539887708961032
+    }
+  ]
+}

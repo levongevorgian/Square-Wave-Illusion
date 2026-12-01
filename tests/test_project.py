@@ -6,10 +6,16 @@ import unittest
 import numpy as np
 from scipy.optimize import minimize_scalar
 
+import matplotlib
+matplotlib.use("Agg")
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"src"))
-from model import Surface, sphere_directions, light_direction, render, vmf_radiance, transport_matrix
+sys.path.insert(0, str(ROOT/"tests"/"fixtures"))
+from model import Surface, sphere_directions, light_direction, render, vmf_radiance, transport_matrix, rounded_wave
 from fit import DEFAULT_CONFIG, decode, encode_free, objective
+import fit_rounded
+import reference_lambertian_fit as reference
 
 
 def ray_reference(surface, x, z, light):
@@ -132,6 +138,47 @@ class InverseRenderingTests(unittest.TestCase):
         for r in data["sensitivity"]:
             self.assertLessEqual(r["max_abs_height"],r["config"]["height_bound"]+1e-6)
             self.assertLessEqual(r["max_abs_slope"],r["config"]["slope_bound"]+1e-6)
+
+
+class RoundedWaveTests(unittest.TestCase):
+    """The unchanged script in tests/fixtures is the reference."""
+
+    def setUp(self):
+        self.config=json.loads((ROOT/"config.json").read_text())
+        self.settings=self.config["rounded"]
+
+    def test_rounded_wave_matches_reference_and_sine_limit(self):
+        for args in [(2,2,0.5,0),(0.7,13,0.46,-0.08),(20,3.5,0.55,0.1)]:
+            _,expected=reference.Surface_RectWaveRounded(*args)
+            np.testing.assert_array_equal(rounded_wave(*args,vertices=100),expected)
+        u=np.arange(100)/100
+        np.testing.assert_allclose(rounded_wave(1,1,0.5,0,100),np.sin(2*np.pi*u),atol=1e-12)
+
+    def test_objective_matches_reference_script(self):
+        rng=np.random.default_rng(20261201)
+        directions=sphere_directions(self.settings["directions"])
+        bounds,_=fit_rounded.bounds_and_start("fitB","offset",self.settings,self.config)
+        low,high=np.array(bounds).T
+        for p in rng.uniform(low,high,size=(5,len(bounds))):
+            ours=fit_rounded.objective(p,"offset",self.settings,self.config,directions)
+            self.assertAlmostEqual(ours,reference.Objective(p,reference.Fibonacci_Sphere_Points(512)),places=12)
+
+    def test_saved_rounded_results_if_available(self):
+        p=ROOT/"results"/"data"/"rounded_fits.json"
+        if not p.exists():self.skipTest("Rounded fits not yet generated")
+        data=json.loads(p.read_text())
+        self.assertEqual(data["status"],"complete")
+        seed7={(r["case"],r["target"]):r for r in data["runs"] if r["seed"]==7}
+        # Seed 7 with the offset target is the reference script's own run; the reference fitD plot reports 0.0466.
+        self.assertAlmostEqual(seed7["fitD","offset"]["coarse_validation"]["rmse"],0.04698,places=4)
+        self.assertAlmostEqual(seed7["fitB","offset"]["coarse_validation"]["rmse"],0.02103,places=4)
+        best={(r["case"],r["target"]):r for r in data["selected_fits"]}
+        for target in fit_rounded.TARGETS:
+            self.assertLess(best["fitB",target]["evaluation_metrics"]["rmse"],best["fitD",target]["evaluation_metrics"]["rmse"])
+        for case in fit_rounded.CASES:
+            r=best[case,"fixed"]["evaluation_metrics"]
+            self.assertLessEqual(r["max_abs_height"],data["config"]["height_bound"]+1e-6)
+            self.assertLessEqual(r["max_abs_slope"],data["config"]["slope_bound"]+1e-6)
 
 
 if __name__=="__main__":

@@ -20,6 +20,21 @@ Target mean brightness is one, so an error of 0.04 is about 4% of the mean.
 
 ![Fitted surfaces and their brightness](results/figures/4_model_comparison.png)
 
+### Rounded square-wave model
+
+A rounded square wave with five shape parameters is fitted by `src/fit_rounded.py` on this project's renderer. The tests show it gives the same luminance as the unchanged reference script in `tests/fixtures/reference_lambertian_fit.py`. Two cases are run: fitD, with corner values 2 to 20, and fitB, the same model with corner values allowed down to 0.5. Each case is fitted against two targets with four seeds; the best seed is shown. The offset target fits its minimum and a light intensity; the fixed target is the one used above.
+
+| Case | Target | Error (RMSE) | R-squared |
+|---|---|---:|---:|
+| fitD (corner 2 to 20) | Offset | 0.04667 | 0.974 |
+| fitB (corner 0.5 to 20) | Offset | 0.01835 | 0.996 |
+| fitD (corner 2 to 20) | Fixed | 0.06885 | 0.961 |
+| fitB (corner 0.5 to 20) | Fixed | 0.02316 | 0.996 |
+
+Seed 7 with the offset target reproduces the reference fitD and fitB plots: 0.04698 for fitD (plot: 0.0466) and 0.02103 for fitB (plot: 0.0203). In fitD the corner value sits at its lower limit of 2, and once the limit is lowered the fit settles between 1.22 and 1.30, close to a sine wave. The rounded surfaces use 100 vertices, so their errors are not limited by the 16-segment staircase of the families above.
+
+![Rounded square-wave fits](results/figures/7_rounded_fits.png)
+
 ## Figures
 
 Read them in order:
@@ -30,6 +45,7 @@ Read them in order:
 4. `4_model_comparison.png`: four fitted surfaces against the target (the main result).
 5. `5_best_fit_N32.png`: the best fit, using 32 segments.
 6. `6_sensitivity.png`: whether the answer changes with resolution or settings.
+7. `7_rounded_fits.png`: the rounded square-wave model, fitD and fitB, under both targets.
 
 Details are in [docs/RESULTS.md](docs/RESULTS.md), and the model is described in [docs/METHODS.md](docs/METHODS.md).
 
@@ -40,14 +56,16 @@ config.json              Target, bounds, and search settings
 src/model.py             Geometry, shadows, lighting, renderer
 src/fit.py               Four model families and bounded fitting
 src/analyze.py           Refinement, dense scoring, sensitivity, figures 4-6
+src/fit_rounded.py       Rounded square-wave fits (fitD, fitB), figure 7
 src/demo.py              Explanatory figures 1-3 (no fitting)
 src/build_report.py      Optional PDF report
-tests/test_project.py    15 physical checks and regression tests
+tests/test_project.py    Physical checks, regression tests, and equivalence with the reference script
+tests/fixtures/          The unchanged reference script for the rounded model
 run_all.py               Runs the pipeline
 notebook.ipynb           Walkthrough with saved outputs
 docs/                    Methods, results, limitations, and the PDF report
-results/figures/         The six figures
-results/data/            fits.json (raw searches) and analysis.json (master record)
+results/figures/         The seven figures
+results/data/            fits.json (raw searches), analysis.json (master record), rounded_fits.json (rounded model)
 ```
 
 ## Quick start
@@ -63,7 +81,7 @@ python run_all.py --quick
 
 `--quick` regenerates figures 1-3 and runs the tests. On Windows, activate with `.venv\Scripts\activate`.
 
-To reproduce the fits, run `python run_all.py --full`. This reruns the search and analysis and replaces the files in `results/`. The fit stage took under two minutes on the reference machine; analysis and sensitivity take longer.
+To reproduce the fits, run `python run_all.py --full`. This reruns the search and analysis and replaces the files in `results/`. The fit stage took under two minutes on the reference machine; analysis and sensitivity take longer. The rounded fits alone take about a minute and a half: `python src/fit_rounded.py`.
 
 To open the notebook or rebuild the PDF, install `requirements-extras.txt`. Then run `jupyter lab notebook.ipynb`, or `python src/build_report.py`.
 

@@ -12,5 +12,25 @@
   "target_contrast": 0.6,
   "azimuth_bounds": [0.0, 180.0],
   "elevation_bounds": [5.0, 85.0],
-  "kappa_bounds": [0.0, 30.0]
+  "kappa_bounds": [0.0, 30.0],
+  "rounded": {
+    "vertices": 100,
+    "samples_per_segment": 3,
+    "directions": 512,
+    "seeds": [7, 11, 29, 47],
+    "maxiter": 175,
+    "popsize": 5,
+    "tol": 0.00001,
+    "powell_maxfev": 2500,
+    "corner_bounds": {"fitD": [2.0, 20.0], "fitB": [0.5, 20.0]},
+    "ratio_bounds": [0.45, 0.55],
+    "phase_bounds": [-0.1, 0.1],
+    "amplitude_bounds": [0.05, 0.5],
+    "kappa_bounds": [0.0, 40.0],
+    "intensity_bounds": [0.2, 3.0],
+    "minimum_bounds": [0.0, 1.0],
+    "lum_amplitude": 1.0,
+    "initial": {"corner": 3.0, "ratio": 0.5, "phase": 0.0, "amplitude": 0.1,
+                "azimuth": 45.0, "elevation": 45.0, "kappa": 10.0, "intensity": 1.0, "minimum": 0.5}
+  }
 }

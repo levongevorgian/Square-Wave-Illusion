@@ -19,7 +19,7 @@ def main():
     env.setdefault('MPLBACKEND','Agg')
     commands=[['src/demo.py']]
     if args.full:
-        commands += [['src/fit.py'],['src/analyze.py']]
+        commands += [['src/fit.py'],['src/analyze.py'],['src/fit_rounded.py']]
     commands += [['-m','unittest','discover','-s','tests','-v']]
     for command in commands:
         print('\nRunning '+' '.join(command),flush=True)
