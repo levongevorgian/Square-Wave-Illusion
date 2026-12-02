@@ -19,12 +19,13 @@ def main():
     env.setdefault('MPLBACKEND','Agg')
     commands=[['src/demo.py']]
     if args.full:
-        commands += [['src/fit.py'],['src/analyze.py'],['src/fit_rounded.py'],['src/compare.py']]
+        commands += [['src/fit.py'],['src/analyze.py'],['src/fit_rounded.py'],['src/compare.py'],
+                     ['src/render_rounded_fits.py']]
     commands += [['-m','unittest','discover','-s','tests','-v']]
     for command in commands:
         print('\nRunning '+' '.join(command),flush=True)
         subprocess.run([sys.executable,*command],cwd=ROOT,env=env,check=True)
-    print('\nCompleted. Figures are in results/figures and data in results/data. PDF rebuild is optional: python src/build_report.py')
+    print('\nCompleted. Figures are in results/figures and data in results/data.')
 
 
 if __name__=='__main__':main()

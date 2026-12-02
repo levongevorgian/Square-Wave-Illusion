@@ -1,4 +1,4 @@
-"""Rounded square-wave fits (fitD and fitB) on the shared renderer.
+"""Rounded square-wave fits (rounded_square_like and rounded_near_sinusoid) on the shared renderer.
 
 Each case is fitted against two targets. "offset" has peak-to-trough one with a
 fitted minimum, plus a fitted light intensity, scored by error alone. "fixed" is
@@ -19,7 +19,11 @@ from model import Surface, sphere_directions, light_direction, render, triangle_
 from fit import metrics
 
 ROOT = Path(__file__).resolve().parent.parent
-CASES = ("fitD", "fitB")
+CASES = ("rounded_square_like", "rounded_near_sinusoid")
+DISPLAY_NAMES = {
+    "rounded_square_like": "Rounded square-like surface",
+    "rounded_near_sinusoid": "Rounded near-sinusoidal surface",
+}
 TARGETS = ("offset", "fixed")
 
 
@@ -122,14 +126,14 @@ def plot(result, figures):
     config, settings = result["config"], result["config"]["rounded"]
     figures.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(4, 2, figsize=(12, 12), layout="constrained")
+    fig, axes = plt.subplots(4, 2, figsize=(12, 12.5))
     for row, r in enumerate(result["selected_fits"]):
         surface, x, y, goal = predict(r["parameters"], r["target"], settings, config, sphere_directions(16384), 15)
         heights = surface.heights - surface.heights.mean()
         vertices = np.arange(len(heights) + 1) / len(heights)
         low, high = r["corner_bounds"]
         axes[row, 0].plot(vertices, np.r_[heights, heights[0]], "-", color="#184b6b")
-        axes[row, 0].set(title=f"{r['case']} (corner {low:g} to {high:g}), {r['target']} target, seed {r['seed']}",
+        axes[row, 0].set(title=f"{DISPLAY_NAMES[r['case']]} · corners {low:g}–{high:g} · {r['target']} target · seed {r['seed']}",
                          xlabel="X / period", ylabel="Height / period", xlim=(0, 1), ylim=(-0.15, 0.15))
         axes[row, 1].plot(x, goal, color="#172b45", lw=2, label="Target")
         axes[row, 1].plot(x, y, color="#0b8b91", lw=1.6, label="Fitted render")
@@ -138,8 +142,10 @@ def plot(result, figures):
         axes[row, 1].grid(alpha=0.15)
         if row == 0:
             axes[row, 1].legend(fontsize=9)
-    fig.suptitle("Rounded square-wave model | best of four seeds per case\n"
-                 "16,384 light directions; 15 samples per segment", fontsize=15, fontweight="bold")
+    fig.suptitle("Rounded-wave surface fits", fontsize=16, fontweight="bold", y=0.985)
+    fig.text(0.5, 0.958, "Best of four seeds per case · 16,384 light directions · 15 samples per segment",
+             ha="center", fontsize=10, color="#52616b")
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.06, top=0.91, hspace=0.42, wspace=0.24)
     fig.savefig(figures / "7_rounded_fits.png", dpi=155)
     plt.close(fig)
 

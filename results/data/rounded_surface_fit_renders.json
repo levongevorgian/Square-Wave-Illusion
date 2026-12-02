@@ -1,0 +1,32 @@
+{
+  "source": "rounded_fits.json seed-7 offset-target records",
+  "renderer": "src/model.py via src/fit_rounded.py",
+  "outputs": [
+    {
+      "case": "rounded_square_like",
+      "display_name": "Rounded square-like surface",
+      "seed": 7,
+      "rmse": 0.04697928652771111,
+      "directions": 4096,
+      "luminance_positions": 300,
+      "corner_bounds": [
+        2.0,
+        20.0
+      ],
+      "target": "offset"
+    },
+    {
+      "case": "rounded_near_sinusoid",
+      "display_name": "Rounded near-sinusoidal surface",
+      "seed": 7,
+      "rmse": 0.021026185188665295,
+      "directions": 4096,
+      "luminance_positions": 300,
+      "corner_bounds": [
+        0.5,
+        20.0
+      ],
+      "target": "offset"
+    }
+  ]
+}

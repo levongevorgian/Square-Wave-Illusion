@@ -11,7 +11,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import differential_evolution, minimize
 
-# ---- Settings -----------------------------------------------------------
 num_surface_params = 5
 
 CORNER_BOUNDS = (2.0,20)
@@ -37,14 +36,13 @@ init_intensity = 1
 init_min = np.mean(MINIMUM_BOUNDS)
 
 
-#N = 16                    # Number of free surface segments per period
 M = 512                   # Light samples for fitting
 MAXITER = 175             # Differential-evolution generations
 SEED = 7
 SMOOTHNESS = 1e-5
 HEIGHT_LIMIT = 0.25
 SLOPE_LIMIT = 6.0
-LUM_AMPLITUDE = 1.0     # Exactly max(target) - min(target)
+LUM_AMPLITUDE = 1.0       # Exactly max(target) - min(target)
 
 
 
@@ -91,16 +89,10 @@ def VonMises_Fisher_Distribution(samples, azimuth_deg, elevation_deg, kappa):
 
 def Luminance_Target(lum_xs, lum_min):
     # Triangle wave with peak-to-trough amplitude of 1.
-    # Triangle(0)   = lum_min + 1
-    # Triangle(1)   = lum_min + 1
-    # Triangle(0.5) = lum_min + 0
     return lum_min + LUM_AMPLITUDE * 2 * np.abs((lum_xs % 1) - 0.5)
 
 
 def Parameter_Decoder(parameters):
-    # num_surface_params: Surface parameters
-    #  4  Light parameters
-    #  1  Luminance parameter
     surface_params = parameters[:num_surface_params]
     light_azimuth_deg, light_elevation_deg, light_kappa, light_intensity, lum_min = parameters[num_surface_params:]
     return surface_params, light_azimuth_deg, light_elevation_deg, light_kappa, light_intensity, lum_min
@@ -215,8 +207,6 @@ def Objective(parameters, light_samples):
     curvatures = ( slopes - np.roll(slopes, 1) ) / vertex_weights
 
     return float(np.mean( (lum_vals_rendered - lum_vals_target)**2 ))
-                # + float(SMOOTHNESS * np.sum(vertex_weights * curvatures**2))
-                # + float(penalty)
 
 
 
@@ -225,11 +215,9 @@ def main():
     bounds = ([CORNER_BOUNDS, CORNER_BOUNDS,
                WAVE_RATIO_BOUNDS, WAVE_PHASE_BOUNDS, WAVE_AMP_BOUNDS]
               + [LIGHT_AZIMUTH_BOUNDS, LIGHT_ELEVATION_BOUNDS, LIGHT_KAPPA_BOUNDS, LIGHT_INTENSITY_BOUNDS, MINIMUM_BOUNDS])
-              #+ [(0, 180), (5, 85), (0, 40), (0.2, 3), MINIMUM_BOUNDS])
 
     initial = np.r_[[init_corner,init_corner, init_ratio,init_phase,init_amp],
                     [init_azimuth, init_elevation, init_kappa, init_intensity, init_min]]
-                    #[45.0, 40.0, 10.0, 1.0, 0.5]]
 
     print(f"Initial loss: {Objective(initial, light_samples):.6f}")
 

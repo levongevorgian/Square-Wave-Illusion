@@ -50,7 +50,8 @@ def rows():
               piecewise(fits["square_like"], segments, "square_like")),
              ("Free surface", segments, PIECEWISE, fits["free"], piecewise(fits["free"], segments, "free")),
              ("Free surface (one seed)", 32, PIECEWISE, n32, piecewise(n32, 32, "free"))]
-    for case, name in (("fitD", "Rounded, corners ≥ 2 (fitD)"), ("fitB", "Rounded, corners ≥ 0.5 (fitB)")):
+    for case, name in (("rounded_square_like", "Rounded square-like surface"),
+                       ("rounded_near_sinusoid", "Rounded near-sinusoidal surface")):
         table.append((name, rounded["config"]["rounded"]["vertices"], ROUNDED, best[case], smooth(best[case])))
     return config, table
 
@@ -58,7 +59,10 @@ def rows():
 def plot(config, table):
     FIGURES.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(1, 3, figsize=(16, 5), layout="constrained", gridspec_kw={"width_ratios": [1.25, 1, 1]})
+    fig = plt.figure(figsize=(17, 6.5))
+    grid = fig.add_gridspec(1, 3, left=0.235, right=0.985, bottom=0.14, top=0.68,
+                            wspace=0.42, width_ratios=[1.55, 1, 1])
+    axes = [fig.add_subplot(grid[0, i]) for i in range(3)]
 
     labels = [f"{name}, {n} vertices" for name, n, *_ in table]
     rmse = [record["evaluation_metrics"]["rmse"] for _, _, _, record, _ in table]
@@ -67,7 +71,8 @@ def plot(config, table):
     axes[0].set(title="Error against the fixed target", xlabel="Dense-grid RMSE", xlim=(0, 1.2 * max(rmse)))
 
     directions = sphere_directions(16384)
-    shown = ("Free surface", "Free surface (one seed)", "Rounded, corners ≥ 2 (fitD)", "Rounded, corners ≥ 0.5 (fitB)")
+    shown = ("Free surface", "Free surface (one seed)",
+             "Rounded square-like surface", "Rounded near-sinusoidal surface")
     styles = dict(zip(shown, [(PIECEWISE, "--"), (PIECEWISE, "-"), (ROUNDED, "--"), (ROUNDED, "-")]))
     x_target = np.linspace(0, 1, 601)
     axes[2].plot(x_target, triangle_target(x_target, mean=config["target_mean"], contrast=config["target_contrast"]),
@@ -84,12 +89,18 @@ def plot(config, table):
     axes[1].set(title="Fitted geometry", xlabel="X / period", ylabel="Height / period", xlim=(0, 1), ylim=(-0.15, 0.15))
     axes[2].set(title="Target and fitted luminance", xlabel="X / period", ylabel="Relative linear luminance",
                 xlim=(0, 1), ylim=(0.2, 1.8))
-    axes[1].legend(fontsize=8, loc="upper right")
+    handles, legend_labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, legend_labels, loc="upper center", bbox_to_anchor=(0.61, 0.79),
+               ncol=2, fontsize=8.5, frameon=True, framealpha=0.96)
     for ax in axes[1:]:
         ax.grid(alpha=0.15)
-    fig.suptitle("All models against the fixed target (mean 1, contrast 0.6)\n"
-                 "16,384 light directions; 15 samples per segment; rounded fits are the best of four seeds",
-                 fontsize=14, fontweight="bold")
+    # Center the full heading block over the plotted panels, not the reserved label margin.
+    fig.suptitle("Model comparison on the fixed target", x=0.61, y=0.975, fontsize=16, fontweight="bold")
+    fig.text(0.61, 0.925,
+             "Mean 1 · contrast 0.6 · 16,384 light directions · 15 samples per segment",
+             ha="center", fontsize=10, color="#52616b")
+    fig.text(0.61, 0.89, "Rounded fits show the best of four seeds", ha="center", fontsize=9.5,
+             color="#52616b")
     fig.savefig(FIGURES / "8_fixed_target_comparison.png", dpi=155)
     plt.close(fig)
 

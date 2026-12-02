@@ -157,7 +157,7 @@ class RoundedWaveTests(unittest.TestCase):
     def test_objective_matches_reference_script(self):
         rng=np.random.default_rng(20261201)
         directions=sphere_directions(self.settings["directions"])
-        bounds,_=fit_rounded.bounds_and_start("fitB","offset",self.settings,self.config)
+        bounds,_=fit_rounded.bounds_and_start("rounded_near_sinusoid","offset",self.settings,self.config)
         low,high=np.array(bounds).T
         for p in rng.uniform(low,high,size=(5,len(bounds))):
             ours=fit_rounded.objective(p,"offset",self.settings,self.config,directions)
@@ -169,12 +169,12 @@ class RoundedWaveTests(unittest.TestCase):
         data=json.loads(p.read_text())
         self.assertEqual(data["status"],"complete")
         seed7={(r["case"],r["target"]):r for r in data["runs"] if r["seed"]==7}
-        # Seed 7 with the offset target is the reference script's own run; the reference fitD plot reports 0.0466.
-        self.assertAlmostEqual(seed7["fitD","offset"]["coarse_validation"]["rmse"],0.04698,places=4)
-        self.assertAlmostEqual(seed7["fitB","offset"]["coarse_validation"]["rmse"],0.02103,places=4)
+        # Seed 7 with the offset target is the reference script's own run; the reference rounded_square_like plot reports 0.0466.
+        self.assertAlmostEqual(seed7["rounded_square_like","offset"]["coarse_validation"]["rmse"],0.04698,places=4)
+        self.assertAlmostEqual(seed7["rounded_near_sinusoid","offset"]["coarse_validation"]["rmse"],0.02103,places=4)
         best={(r["case"],r["target"]):r for r in data["selected_fits"]}
         for target in fit_rounded.TARGETS:
-            self.assertLess(best["fitB",target]["evaluation_metrics"]["rmse"],best["fitD",target]["evaluation_metrics"]["rmse"])
+            self.assertLess(best["rounded_near_sinusoid",target]["evaluation_metrics"]["rmse"],best["rounded_square_like",target]["evaluation_metrics"]["rmse"])
         for case in fit_rounded.CASES:
             r=best[case,"fixed"]["evaluation_metrics"]
             self.assertLessEqual(r["max_abs_height"],data["config"]["height_bound"]+1e-6)

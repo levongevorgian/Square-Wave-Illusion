@@ -107,7 +107,7 @@ def run():
 def plot_results(summary):
     FIGURES.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size":10,"font.family":"DejaVu Sans","axes.spines.top":False,"axes.spines.right":False})
-    fig,axes=plt.subplots(4,2,figsize=(12,12),layout="constrained")
+    fig,axes=plt.subplots(4,2,figsize=(12,12))
     names={"flat":"Flat control","sinusoid":"Fitted sinusoid","square_like":"Fitted square-like surface","free":"Fitted free surface (16 segments)"}
     for row,r in enumerate(summary["selected_fits"]):
         surface,mu,k=decode(r["parameters"],r["family"],summary["config"]["segments"])
@@ -121,13 +121,14 @@ def plot_results(summary):
         axes[row,1].set(title=f"Dense-grid RMSE = {r['evaluation_metrics']['rmse']:.4f}",xlabel="X / period",ylabel="Relative linear luminance",xlim=(0,1),ylim=(0.2,1.8))
         axes[row,1].grid(alpha=0.15)
         if row==0:axes[row,1].legend(fontsize=9)
-    fig.suptitle("Inverse rendering | Target and fitted luminance\n16,384 light directions; 15 samples per segment",fontsize=16,fontweight="bold")
+    fig.suptitle("Inverse rendering | Target and fitted luminance\n16,384 light directions; 15 samples per segment",fontsize=15,fontweight="bold",y=0.985)
+    fig.tight_layout(rect=[0,0,1,0.94],pad=1.1,h_pad=1.6,w_pad=1.4)
     fig.savefig(FIGURES/"4_model_comparison.png",dpi=155)
     plt.close(fig)
 
     plot_best_fit(summary)
 
-    fig,axes=plt.subplots(1,3,figsize=(13,4.3),layout="constrained")
+    fig,axes=plt.subplots(1,3,figsize=(13,4.3))
     labels=["N=8","N=16","N=32"]
     nrecords=[summary["sensitivity"][0],next(r for r in summary["selected_fits"] if r["family"]=="free"),summary["sensitivity"][1]]
     axes[0].bar(labels,[r["evaluation_metrics"]["rmse"] for r in nrecords],color="#147d92")
@@ -141,6 +142,7 @@ def plot_results(summary):
     axes[2].tick_params(axis="x",rotation=25)
     axes[2].set(title="Assumption sensitivity",ylabel="Dense-grid RMSE")
     fig.suptitle("Numerical checks | Sensitivity cases use one additional seed",fontsize=15)
+    fig.tight_layout(rect=[0,0.04,1,0.87],pad=1.2,h_pad=1.5,w_pad=1.7)
     fig.savefig(FIGURES/"6_sensitivity.png",dpi=155)
     plt.close(fig)
 
@@ -149,26 +151,36 @@ def plot_best_fit(summary):
     record=next(r for r in summary["sensitivity"] if r["label"]=="N32")
     surface,mu,k=decode(record["parameters"],"free",32)
     x,y=render(surface,sphere_directions(16384),mu,k,samples_per_segment=15)
-    fig=plt.figure(figsize=(12,4.3),layout="constrained")
-    ax=fig.add_subplot(121,projection="3d")
-    xv=np.arange(3*32+1)/32
-    yv=np.linspace(0,1,9)
-    xx,yy=np.meshgrid(xv,yv)
-    zz=np.tile(surface.heights[np.arange(len(xv))%32],(len(yv),1))
-    segment_luminance=y.reshape(32,15).mean(axis=1)
-    linear=np.clip(segment_luminance[np.arange(96)%32]/2,0,1)
-    gray=np.where(linear<=0.0031308,12.92*linear,1.055*linear**(1/2.4)-0.055)
-    faces=np.tile(np.column_stack((gray,gray,gray,np.ones(96)))[None,:,:],(8,1,1))
-    ax.plot_surface(xx,yy,zz,facecolors=faces,shade=False,linewidth=0.2,edgecolor="#75828c",rstride=1,cstride=1)
-    ax.set(xlabel="X / period",ylabel="Y / period",zlabel="Height / period",title="Fitted N=32 surface (Z exaggerated)")
-    ax.set_box_aspect((3,1,0.65));ax.view_init(elev=28,azim=-65)
-    ax=fig.add_subplot(122)
-    ax.plot(x,triangle_target(x),color="#172b45",lw=2,label="Provisional target")
-    ax.plot(x,y,color="#0b8b91",lw=1.5,label="Candidate render")
-    ax.set(xlabel="X / period",ylabel="Relative linear luminance",title=f"N=32 candidate | dense RMSE {record['evaluation_metrics']['rmse']:.5f}")
-    ax.legend(fontsize=9);ax.grid(alpha=0.15)
-    fig.suptitle("One additional resolution fit | Visualized geometry and predicted luminance",fontsize=13)
-    fig.savefig(FIGURES/"5_best_fit_N32.png",dpi=160)
+    n=len(surface.heights)
+    geometry_x=np.arange(3*n+1)/n
+    geometry_z=np.tile(surface.heights,3)
+    geometry_z=np.r_[geometry_z,surface.heights[0]]
+    target=triangle_target(x,mean=summary["config"]["target_mean"],
+                           contrast=summary["config"]["target_contrast"])
+    rmse=record["evaluation_metrics"]["rmse"]
+
+    fig,axes=plt.subplots(1,2,figsize=(11,4.4))
+    ax=axes[0]
+    ax.fill_between(geometry_x,geometry_z,0,color="#dcebf0",alpha=0.9)
+    ax.plot(geometry_x,geometry_z,color="#184b6b",lw=2.0,label="Fitted surface")
+    ax.axhline(0,color="#73808a",ls=(0,(4,3)),lw=1.0)
+    ax.set(xlabel="X / period",ylabel="Height / period",title="N=32 fitted cross-section",
+           xlim=(0,3))
+    ax.grid(axis="y",alpha=0.18,lw=0.7)
+    ax.legend(fontsize=9,loc="upper right")
+
+    ax=axes[1]
+    ax.plot(x,target,color="#172b45",lw=2.1,ls=(0,(5,2)),label="Provisional target")
+    ax.plot(x,y,color="#168b8c",lw=1.7,label="Rendered luminance")
+    ax.set(xlabel="X / period",ylabel="Relative linear luminance",
+           title=f"Dense-grid RMSE = {rmse:.5f}",xlim=(0,1),ylim=(0.2,1.8))
+    ax.grid(alpha=0.18,lw=0.7)
+    ax.legend(fontsize=9,loc="lower left")
+
+    fig.suptitle("Best reported fixed-target candidate | N=32 free surface",
+                 fontsize=14,fontweight="semibold",color="#18324b")
+    fig.tight_layout(rect=[0,0,1,0.91],pad=1.1,h_pad=1.5,w_pad=1.6)
+    fig.savefig(FIGURES/"5_best_fit_N32.png",dpi=200,facecolor="white")
     plt.close(fig)
 
 

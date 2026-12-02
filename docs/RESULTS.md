@@ -4,7 +4,7 @@ Numbers on this page come from `results/data/analysis.json`. These are determini
 
 ## Main result
 
-A fitted bounded periodic surface and vMF light field approximate the target within this model. The N=16 free-surface candidate has dense-grid RMSE **0.04155**, versus **0.34640** for the flat control. An additional N=32 fit reduces RMSE to **0.02110**. Target mean luminance is one; those errors are approximately 4.16% and 2.11% of the target mean. They are not mean percentage errors or observer accuracy scores.
+A fitted bounded periodic surface and vMF light field approximate the target within this model. The N=16 free-surface candidate has dense-grid RMSE **0.04155**, versus **0.34640** for the flat control. An additional N=32 fit reduces RMSE to **0.02110**, the lowest score in the common fixed-target comparison. Target mean luminance is one; those errors are approximately 4.16% and 2.11% of the target mean. They are not mean percentage errors or observer accuracy scores.
 
 | Model | N | Dense RMSE | MAE | R-squared |
 |---|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ Primary comparisons use 16,384 directions and 15 sample points per segment. The 
 
 ![N=32 geometry and luminance](../results/figures/5_best_fit_N32.png)
 
-The 3D view exaggerates the Z axis; its grayscale is illustrative rather than a calibrated display stimulus.
+Figure 5 shows the fitted cross-section repeated over three periods. The surface is constant along Y, so this view focuses on its varying X-Z profile.
 
 ## What the fitted surface tells us
 
@@ -46,30 +46,32 @@ At fixed 15 samples per segment, raising the direction count from 16,384 to 32,7
 
 The sensitivity cases are warm-started, one-seed diagnostics. They do not exhaust the larger parameter spaces. The kappa60 case raises the permitted upper bound on kappa to 60; the fitted kappa itself is saved in the JSON.
 
-## Rounded square-wave model
+## Rounded Lambertian surface analysis
 
-Numbers in this section come from `results/data/rounded_fits.json`. The model and settings are described in [METHODS.md](METHODS.md). fitD uses corner values 2 to 20; fitB lowers the corner bound to 0.5. The best of four seeds is shown, scored at 16,384 directions and 15 samples per segment.
+Dr. Tadamasa Sawada suggested adding this analysis to the project. The rounded surface was implemented with the shared renderer and compared under two shape constraints. The best of four seeds is reported for each target; errors are evaluated at 16,384 light directions and 15 samples per segment.
 
-| Case | Target | Seed | Dense RMSE | MAE | R-squared | Corners (pos, neg) | Amplitude |
+| Surface constraint | Target | Seed | Dense RMSE | MAE | R-squared | Corners (positive, negative) | Amplitude |
 |---|---|---:|---:|---:|---:|---|---:|
-| fitD | Offset | 47 | 0.04667 | 0.03586 | 0.9739 | 2.000, 2.017 | 0.139 |
-| fitB | Offset | 47 | 0.01835 | 0.01521 | 0.9960 | 1.262, 1.217 | 0.051 |
-| fitD | Fixed | 7 | 0.06885 | 0.05512 | 0.9605 | 2.000, 2.000 | 0.095 |
-| fitB | Fixed | 29 | 0.02316 | 0.01951 | 0.9955 | 1.266, 1.295 | 0.054 |
+| Rounded square-like surface (corners 2–20) | Offset | 47 | 0.04667 | 0.03586 | 0.9739 | 2.000, 2.017 | 0.139 |
+| Rounded near-sinusoidal surface (corners 0.5–20) | Offset | 47 | 0.01835 | 0.01521 | 0.9960 | 1.262, 1.217 | 0.051 |
+| Rounded square-like surface (corners 2–20) | Fixed | 7 | 0.06885 | 0.05512 | 0.9605 | 2.000, 2.000 | 0.095 |
+| Rounded near-sinusoidal surface (corners 0.5–20) | Fixed | 29 | 0.02316 | 0.01951 | 0.9955 | 1.266, 1.295 | 0.054 |
 
-![Rounded square-wave fits](../results/figures/7_rounded_fits.png)
+![Rounded surface fits](../results/figures/7_rounded_fits.png)
 
-**Reproducing the reference plots.** Seed 7 with the offset target is the reference script's own run. Scored as that script scores it (4,096 directions, 300 luminance points), it gives 0.04698 for fitD and 0.02103 for fitB. The reference fitD and fitB plots report 0.0466 and 0.0203. The fitB corner bound is not recorded with its plot; 0.5 is the value that reproduces it, with target minimum 0.0646 and amplitude 0.0695.
+The lower bound on the corner parameter controls how square-like a surface may be. In both square-like fits the corner parameter reaches its lower bound of 2. When the bound is lowered to 0.5, the optimized corners settle around 1.2–1.3, yielding a near-sinusoidal surface and lower error. On the fixed target, the near-sinusoidal fit (0.02316) is close to the N=32 free-surface candidate (0.02110) and below the N=16 free-surface candidate (0.04155). These comparisons use the same target, though the smooth rounded models have 100 vertices versus 16 or 32 in the other families.
 
-**The corner bound decides the shape.** In both fitD cases the corner value sits at its lower bound of 2. With the bound lowered, every run settles between 1.22 and 1.30, a near-sine shape, and the error falls by a factor of 2.5 to 3. Under the rounded model, the fitted surface is a shallow near-sine corrugation unless square-ish corners are imposed; imposing them costs accuracy.
+Figures 9 and 10 are generated from the saved seed-7 offset-target fits using the project renderer. They show the rounded square-like and rounded near-sinusoidal surfaces, respectively. The offset target fits its minimum and a light intensity, and has a peak-to-trough range of one; it differs from the common fixed target (mean one, contrast 0.6). Therefore its RMSE should not be ranked against the fixed-target N=32 score. The fixed-target comparison still gives the N=32 candidate the lowest reported error.
 
-**Comparing with the other families.** Only the fixed-target rows are comparable with the table above. fitB with the fixed target (0.02316) is close to the N=32 free surface (0.02110) and well below the N=16 free surface (0.04155). Part of that gap is resolution: the rounded surfaces have 100 vertices, while 16 straight segments cannot follow a curve more closely than their staircase allows.
+![Rounded square-like surface fitted to the offset target](../results/figures/9_rounded_square_like_surface.png)
+
+![Rounded near-sinusoidal surface fitted to the offset target](../results/figures/10_rounded_near_sinusoidal_surface.png)
+
+With the offset target, fitted minimum and light intensity trade off. Across near-sinusoidal seeds, the fitted minimum ranged from 0.06 to 0.39 with errors between 0.0184 and 0.0211, so the minimum is weakly determined by the luminance profile.
 
 ![All models against the fixed target](../results/figures/8_fixed_target_comparison.png)
 
-Figure 8 (`src/compare.py`, saved results only) places all seven fixed-target fits side by side. The surfaces with the lowest errors (free N=32 at 0.02110 and fitB at 0.02316) are both smooth, shallow corrugations; the two square-ish shapes (square-like at 0.14801 and fitD at 0.06885) are the worst non-flat fits. The vertex counts differ (16, 32, and 100), so the bar heights mix shape and resolution.
-
-**Identifiability.** With the offset target, the fitted minimum and light intensity trade off against each other. Across fitB seeds the fitted minimum ranged from 0.06 to 0.39 with errors between 0.0184 and 0.0211, so the minimum is weakly determined by the profile.
+Figure 8 places all seven fixed-target fits together using saved results. The N=32 free-surface candidate (0.02110) and rounded near-sinusoidal surface (0.02316) have the lowest errors. The flat control and square-like models fit less closely. Because model families use different vertex counts, this bar comparison reflects both geometry flexibility and resolution.
 
 ## Search status
 
@@ -94,4 +96,5 @@ Alternative target profiles, other admissible shape classes, multiple illuminati
 - `results/data/fits.json`: all 12 reference searches, parameters, settings, timings, and solver messages.
 - `results/data/analysis.json`: refined candidates, dense evaluations, all seed reevaluations, sensitivity cases (including all N=32 heights and lighting), convergence values, and the software versions used.
 - `results/data/rounded_fits.json`: all 16 rounded-model searches (two cases, two targets, four seeds), with both scorings and the selected fits.
+- `results/data/rounded_surface_fit_renders.json`: settings and metrics for figures 9–10, rendered from saved rounded-surface fits.
 - `tests/test_project.py`: physical/numerical checks and regression tests, including synthetic kappa recovery and equivalence with the unchanged reference script in `tests/fixtures/`.
