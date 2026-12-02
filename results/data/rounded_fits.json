@@ -42,11 +42,11 @@
       "tol": 1e-05,
       "powell_maxfev": 2500,
       "corner_bounds": {
-        "fitD": [
+        "rounded_square_like": [
           2.0,
           20.0
         ],
-        "fitB": [
+        "rounded_near_sinusoid": [
           0.5,
           20.0
         ]
@@ -92,7 +92,7 @@
   "status": "complete",
   "runs": [
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "offset",
       "seed": 7,
       "corner_bounds": [
@@ -154,7 +154,7 @@
       "seconds": 5.780865625012666
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "offset",
       "seed": 11,
       "corner_bounds": [
@@ -216,7 +216,7 @@
       "seconds": 5.732752041018102
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "offset",
       "seed": 29,
       "corner_bounds": [
@@ -278,7 +278,7 @@
       "seconds": 5.6284244999988005
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "offset",
       "seed": 47,
       "corner_bounds": [
@@ -340,7 +340,7 @@
       "seconds": 5.806212208000943
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "fixed",
       "seed": 7,
       "corner_bounds": [
@@ -398,7 +398,7 @@
       "seconds": 4.667553209001198
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "fixed",
       "seed": 11,
       "corner_bounds": [
@@ -456,7 +456,7 @@
       "seconds": 4.587397333991248
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "fixed",
       "seed": 29,
       "corner_bounds": [
@@ -514,7 +514,7 @@
       "seconds": 4.955239417031407
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "fixed",
       "seed": 47,
       "corner_bounds": [
@@ -572,7 +572,7 @@
       "seconds": 5.06556375004584
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "offset",
       "seed": 7,
       "corner_bounds": [
@@ -634,7 +634,7 @@
       "seconds": 5.899891624983866
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "offset",
       "seed": 11,
       "corner_bounds": [
@@ -696,7 +696,7 @@
       "seconds": 5.739770582993515
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "offset",
       "seed": 29,
       "corner_bounds": [
@@ -758,7 +758,7 @@
       "seconds": 6.950058791961055
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "offset",
       "seed": 47,
       "corner_bounds": [
@@ -820,7 +820,7 @@
       "seconds": 5.7730712500051595
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "fixed",
       "seed": 7,
       "corner_bounds": [
@@ -878,7 +878,7 @@
       "seconds": 4.73580295802094
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "fixed",
       "seed": 11,
       "corner_bounds": [
@@ -936,7 +936,7 @@
       "seconds": 4.586227457970381
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "fixed",
       "seed": 29,
       "corner_bounds": [
@@ -994,7 +994,7 @@
       "seconds": 4.539887708961032
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "fixed",
       "seed": 47,
       "corner_bounds": [
@@ -1054,7 +1054,7 @@
   ],
   "selected_fits": [
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "offset",
       "seed": 47,
       "corner_bounds": [
@@ -1116,7 +1116,7 @@
       "seconds": 5.806212208000943
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "offset",
       "seed": 47,
       "corner_bounds": [
@@ -1178,7 +1178,7 @@
       "seconds": 5.7730712500051595
     },
     {
-      "case": "fitD",
+      "case": "rounded_square_like",
       "target": "fixed",
       "seed": 7,
       "corner_bounds": [
@@ -1236,7 +1236,7 @@
       "seconds": 4.667553209001198
     },
     {
-      "case": "fitB",
+      "case": "rounded_near_sinusoid",
       "target": "fixed",
       "seed": 29,
       "corner_bounds": [

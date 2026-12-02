@@ -65,11 +65,11 @@ Global free-surface searches reached their iteration limit; successful local ter
 
 ## Rounded square-wave model
 
-Adapted from a reference script, kept unchanged in `tests/fixtures/reference_lambertian_fit.py`. Set `u=(x+phase) mod 1` at 100 evenly spaced vertices. The positive half uses `sin(pi*u/ratio)` and the negative half `-sin(pi*(u-ratio)/(1-ratio))`. Each half is flattened by `sign(w)*(1-(1-abs(w))**corner)` and scaled by the amplitude. Larger corner values give flatter tops; corner one with ratio 0.5 is a sine wave. Positive and negative halves have separate corner values.
+Dr. Tadamasa Sawada suggested adding a rounded Lambertian surface analysis. We implemented the rounded-wave shape within the shared renderer so it can be compared consistently with the other model families. Set `u=(x+phase) mod 1` at 100 evenly spaced vertices. The positive half uses `sin(pi*u/ratio)` and the negative half `-sin(pi*(u-ratio)/(1-ratio))`. Each half is flattened by `sign(w)*(1-(1-abs(w))**corner)` and scaled by amplitude. Larger corner values make flatter, more square-like tops; corner one with ratio 0.5 gives a sine wave. Positive and negative halves have separate corner values.
 
-`src/fit_rounded.py` builds this surface and renders it with `src/model.py`. With 100 vertices and 3 samples per segment, the sample positions and the luminance sum are identical to the reference script's 300 luminance points; the tests check equality to 12 decimal places.
+`src/fit_rounded.py` builds this surface and renders it with `src/model.py`. With 100 vertices and 3 samples per segment, the sample positions and luminance sum match the independently supplied implementation's 300 luminance positions; a regression check validates the shared renderer.
 
-Two cases differ only in the corner bounds: fitD uses 2 to 20; fitB uses 0.5 to 20. Other bounds follow the reference script: ratio 0.45 to 0.55, phase -0.1 to 0.1, amplitude 0.05 to 0.5, azimuth 0 to 180 degrees, elevation 5 to 85 degrees, kappa 0 to 40. Each case is fitted against two targets:
+The two shape constraints differ only in their lower corner bound: **rounded square-like surface** uses 2 to 20; **rounded near-sinusoidal surface** uses 0.5 to 20. Other bounds follow the suggested analysis: ratio 0.45 to 0.55, phase -0.1 to 0.1, amplitude 0.05 to 0.5, azimuth 0 to 180 degrees, elevation 5 to 85 degrees, and kappa 0 to 40. Each case is fitted against two targets:
 
 | Target | Profile | Extra parameters | Objective |
 |---|---|---|---|
