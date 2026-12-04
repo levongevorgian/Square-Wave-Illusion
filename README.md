@@ -1,6 +1,6 @@
 # Square-wave illusion: physical simulation
 
-**Design and Analysis of Experiments | Group 2 | Computational study**
+**Design and Analysis of Experiments**
 
 In the square-wave illusion ([Leguire, Blake, and Sloane, 1981](https://doi.org/10.1126/science.212.4499.1172)), a triangle-wave brightness pattern can appear to contain sharp bars. This project tests whether a corrugated matte surface under directional illumination can physically produce that luminance profile.
 
