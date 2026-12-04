@@ -10,6 +10,10 @@ Within the simulated model, a shallow, smooth corrugation reproduces the target 
 
 ![All model fits against the common fixed target](results/figures/8_fixed_target_comparison.png)
 
+## Full project report
+
+The complete written report, [report.pdf](report.pdf), describes the simulation, optimization methods, results, and limitations of the study.
+
 ## Lambertian surface analysis
 
 Dr. Tadamasa Sawada suggested adding a rounded Lambertian surface analysis to the project. We implemented the analysis with the shared renderer and compared two shape constraints: a **rounded square-like surface** (corner values 2–20) and a **rounded near-sinusoidal surface** (corner values 0.5–20). The latter typically settles near corner values 1.2–1.3 and fits the fixed target more closely. Both models are evaluated against a fixed target and an offset target; offset-target errors are not ranked against the main fixed-target results.
