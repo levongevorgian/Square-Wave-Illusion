@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Lab · Square-Wave Illusion</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDFCF0;--ink:#0B132B;--teal:#008080;--gold:#C79A1E;--muted:#5b6475;--card:#fff;--line:#e4e0cc;--bad:#c4452f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B132B;--ink:#FDFCF0;--teal:#43CFC4;--gold:#E6BC3F;--muted:#9aa6bd;--card:#15213f;--line:#26345a;--bad:#ff8a73}}
+:root[data-theme="dark"]{--bg:#0B132B;--ink:#FDFCF0;--teal:#43CFC4;--gold:#E6BC3F;--muted:#9aa6bd;--card:#15213f;--line:#26345a;--bad:#ff8a73}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 40px}
+.mono{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 40px/1.1 'Instrument Serif',Georgia,serif;margin:6px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+nav{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+nav button,.btn{font:600 15px Inter,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer}
+nav button.on,.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
+canvas{display:block;width:100%}
+.cap{font:500 12px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:2px 4px 6px}
+.big{font:400 30px/1.15 'Instrument Serif',Georgia,serif;margin:4px 0 8px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:230px 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+label{display:block;font-size:14px;margin:10px 0 2px;color:var(--muted)}
+label b{color:var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--teal)}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{padding:16px 8px;font:400 22px 'Instrument Serif',serif;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 12px}.opt canvas{width:100%;height:64px}
+.stat{font:500 13px 'IBM Plex Mono',monospace;color:var(--muted)}
+.stat b{color:var(--ink)}
+.note{font-size:14px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<div class="mono">Design and Analysis of Experiments · AUA</div>
+<h1>Light Lab</h1>
+<p class="sub">Shape in, brightness out. Watch the experiment, guess the surface, then move the light yourself.</p>
+<nav><button data-t="watch" class="on">1 · Watch</button><button data-t="play">2 · Guess the surface</button><button data-t="explore">3 · Move the light</button></nav>
+
+<section id="watch" class="on">
+ <div class="card"><div class="cap">Corrugated surface in 3D · drag to rotate</div><canvas id="w_cs"></canvas>
+ <div class="cap">What the camera sees</div><canvas id="w_st"></canvas><canvas id="w_pl"></canvas></div>
+ <div class="big" id="w_msg"></div>
+ <div class="row"><button class="btn pri" id="w_pp">Pause</button><input type="range" id="w_sc" min="0" max="1800" value="0" style="flex:1;min-width:160px"><span class="stat" id="w_rm"></span></div>
+ <p class="note">Demo uses an idealized 16-facet sinusoid. The fitted free surface in the report scored RMSE 0.0416.</p>
+</section>
+
+<section id="play">
+ <div class="row" style="justify-content:space-between"><div class="big" style="margin:0">Which surface made this picture?</div><div class="stat">Score <b id="g_sc">0 / 0</b> · Streak <b id="g_st">0</b></div></div>
+ <div class="card"><div class="cap">Brightness pattern · three periods</div><canvas id="g_st_c"></canvas><canvas id="g_pl"></canvas></div>
+ <div class="opts" id="g_opts"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="g_hint">Show light direction</button><button class="btn pri" id="g_next" disabled>Next round</button><span class="stat" id="g_info"></span></div>
+ <div class="card" id="g_rev" style="display:none;margin-top:14px"><div class="cap">The answer · the real surface, with the light</div><canvas id="g_3d"></canvas><div class="cap">Side view · lit facets in gold, shadow in dark</div><canvas id="g_cs"></canvas><div class="note" id="g_msg"></div></div>
+ <p class="note">Different shapes can produce similar pictures. That is exactly the non-uniqueness limit from the report. Keys 1–4 to guess, N for next.</p>
+</section>
+
+<section id="explore">
+ <div class="grid">
+  <div class="card">
+   <div class="cap">Drag the light · top view</div><canvas id="e_dial" style="width:200px;height:200px;margin:0 auto;touch-action:none;cursor:grab"></canvas>
+   <label>Surface</label><select id="e_sh"><option value="sine">Sinusoid</option><option value="square">Square-like</option><option value="saw">Sawtooth</option><option value="tri">Triangle</option><option value="flat">Flat control</option></select>
+   <label>Azimuth <b id="e_azv"></b></label><input type="range" id="e_az" min="0" max="360" step="1">
+   <label>Elevation <b id="e_elv"></b></label><input type="range" id="e_el" min="3" max="88" step="1">
+   <label>Light spread κ <b id="e_kv"></b></label><input type="range" id="e_k" min="0" max="100" step="1">
+   <label>Height <b id="e_av"></b></label><input type="range" id="e_a" min="0" max="30" step="1">
+   <label><input type="checkbox" id="e_tg" checked> Show triangle-wave target</label>
+   <label><input type="checkbox" id="e_shd" checked> Cast shadows</label>
+   <div class="row" style="margin-top:10px"><button class="btn" data-p="fit">Fitted light</button><button class="btn" data-p="top">Overhead</button><button class="btn" data-p="graze">Grazing</button></div>
+  </div>
+  <div><div class="card"><div class="cap">Surface in 3D · drag to rotate</div><canvas id="e_cs"></canvas>
+   <div class="cap">Brightness the camera records</div><canvas id="e_st"></canvas><canvas id="e_pl"></canvas></div>
+   <div class="stat" id="e_rm"></div></div>
+ </div>
+</section>
+</div>
+<script>
+const TAU=Math.PI*2,$=id=>document.getElementById(id),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fr=x=>((x%1)+1)%1;
+const S={flat:x=>0,sine:x=>Math.sin(TAU*x),square:x=>Math.tanh(5*Math.sin(TAU*x))/Math.tanh(5),saw:x=>{x=fr(x);return x<.9?-1+2*x/.9:1-20*(x-.9)},tri:x=>1-4*Math.abs(fr(x)-.5)};
+const NAMES={sine:'Sinusoid',square:'Square-like',saw:'Sawtooth',tri:'Triangle',flat:'Flat'};
+const M=240;
+// Fibonacci hemisphere directions
+const DIR=[];{const n=2600,g=Math.PI*(3-Math.sqrt(5));for(let k=0;k<n;k++){const z=(k+.5)/n,r=Math.sqrt(1-z*z),p=k*g,x=r*Math.cos(p);DIR.push({x,y:r*Math.sin(p),z,t:Math.abs(x)<1e-9?1e9:z/Math.abs(x),sg:x>0?1:x<0?-1:0})}}
+function surface(shape,A,N){
+ const f=S[shape];let h,s;
+ if(N){const v=[];for(let i=0;i<=N;i++)v.push(A*f(i/N));h=x=>{x=fr(x)*N;const i=Math.min(N-1,Math.floor(x)),u=x-i;return v[i]*(1-u)+v[i+1]*u};s=x=>{const i=Math.min(N-1,Math.floor(fr(x)*N));return (v[i+1]-v[i])*N}}
+ else{h=x=>A*f(x);s=x=>(h(x+1e-4)-h(x-1e-4))/2e-4}
+ return{h,s,shape,A};
+}
+function render(sf,az,el,kap,shadow){
+ const a=az*Math.PI/180,e=el*Math.PI/180,mx=Math.cos(e)*Math.cos(a),my=Math.cos(e)*Math.sin(a),mz=Math.sin(e);
+ const xs=[],hh=[],ss=[],H3=new Float64Array(3*M);
+ for(let j=0;j<3*M;j++)H3[j]=sf.h((j+.5)/M-1);
+ for(let i=0;i<M;i++){const x=(i+.5)/M;xs.push(x);hh.push(H3[M+i]);ss.push(sf.s(x))}
+ const th=[new Float64Array(M),new Float64Array(M)];
+ if(shadow)for(let i=0;i<M;i++)for(let q=0;q<2;q++){const sg=q?1:-1;let m=-1e9;for(let k=1;k<2*M;k++){const v=(H3[M+(((i+sg*k)%M)+M)%M]-H3[M+i])/(k/M);if(v>m)m=v}th[q][i]=m}
+ const ws=[];let flat=0;
+ for(const d of DIR){const w=Math.exp(kap*(d.x*mx+d.y*my+d.z*mz-1));if(w>1e-3){ws.push([d,w]);flat+=w*d.z}}
+ const L=new Float64Array(M);
+ for(let i=0;i<M;i++){const s=ss[i],nn=1/Math.sqrt(1+s*s);let acc=0;
+  for(const [d,w] of ws){const c=(-s*d.x+d.z)*nn;if(c<=0)continue;if(shadow&&d.sg&&d.t<=th[d.sg>0?1:0][i])continue;acc+=w*c}
+  L[i]=acc/flat}
+ const tm=Math.abs(mx)<1e-9?1e9:mz/Math.abs(mx),sm=mx>0?1:-1,lit=[];
+ for(let i=0;i<M;i++){const s=ss[i];const face=(-s*mx+mz)>0;lit.push(face&&(!shadow||Math.abs(mx)<1e-9||tm>th[sm>0?1:0][i]))}
+ return{L,lit,hh,ang:Math.atan2(mz,mx),mx,my,mz};
+}
+const target=x=>1+.6*(4*Math.abs(fr(x)-.5)-1);
+const rmse=L=>{let s=0;for(let i=0;i<M;i++){const d=L[i]-target((i+.5)/M);s+=d*d}return Math.sqrt(s/M)};
+function fit(c,h){const r=devicePixelRatio||1,w=c.clientWidth||c.parentElement.clientWidth||300,hh=h||c.clientHeight;c.width=w*r;c.height=hh*r;c.style.height=hh+'px';const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return{x,w,h:hh}}
+const PADL=44,PADR=14;
+let V={yaw:-.45,pitch:.62};
+function cross(c,sf,R,P,hgt,zx){
+ const{x:g,w,h}=fit(c,hgt);zx=zx||1;g.clearRect(0,0,w,h);
+ const gold=css('--gold'),DY=.8,CX=P/2,CY=DY/2,base=-.16,cyw=Math.cos(V.yaw),syw=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
+ const sc=Math.min(w/(P+1.4),h/(2.0+.9*sp)),ox=w/2,oy=h*.7;
+ const yr=(x,y)=>syw*(x-CX)+cyw*(y-CY);
+ const pr=(x,y,z)=>{const X=x-CX,Y=y-CY,xr=cyw*X-syw*Y,y2=syw*X+cyw*Y;return[ox+xr*sc,oy-(z*cp+y2*sp)*sc]};
+ const tone=L=>{const v=Math.max(0,Math.min(1,L/2.2)),b=Math.pow(v,1/2.2);return`rgb(${Math.round(20+b*235)},${Math.round(30+b*213)},${Math.round(55+b*150)})`};
+ const step=2,ns=M*P/step,nr=3,Q=[],side=['#1f6f75','#17555b'];
+ for(let s=0;s<ns;s++){const i0=s*step,x0=i0/M,x1=(i0+step)/M;let Ls=0;for(let k=0;k<step;k++)Ls+=R.L[(i0+k)%M];Ls/=step;
+  const z0=sf.h(x0)*zx,z1=sf.h(x1)*zx,col=tone(Ls);
+  for(let r=0;r<nr;r++){const ya=r/nr*DY,yb=(r+1)/nr*DY;Q.push({p:[[x0,ya,z0],[x1,ya,z1],[x1,yb,z1],[x0,yb,z0]],c:col,d:yr((x0+x1)/2,(ya+yb)/2)})}
+  [0,DY].forEach((y,j)=>Q.push({p:[[x0,y,z0],[x1,y,z1],[x1,y,base],[x0,y,base]],c:side[j],d:yr((x0+x1)/2,y)+(j?.001:-.001)}))}
+ [0,P].forEach(x=>{const z=sf.h(x)*zx;Q.push({p:[[x,0,base],[x,DY,base],[x,DY,z],[x,0,z]],c:side[1],d:yr(x,CY)})});
+ Q.sort((a,b)=>b.d-a.d);
+ // sun and rays
+ const D=1.0,sun=[CX+R.mx*D*1.15,CY+R.my*D*1.15,R.mz*D*1.15+.05],sunFar=yr(sun[0],sun[1])>0;
+ const drawSun=()=>{g.lineWidth=1.4;g.setLineDash([5,5]);
+  [.2,.6,1,1.4,1.8].forEach(x=>{const ix=Math.floor(x*M)%M,z=sf.h(x)*zx,lit=R.lit[ix],t=[x,CY,z],a=pr(t[0]+R.mx*D,t[1]+R.my*D,t[2]+R.mz*D),b=pr(x,CY,z);g.strokeStyle=gold;g.globalAlpha=lit?.8:.25;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()});
+  g.setLineDash([]);g.globalAlpha=1;const sp2=pr(sun[0],sun[1],sun[2]);g.fillStyle=gold;g.beginPath();g.arc(sp2[0],sp2[1],11,0,TAU);g.fill();g.strokeStyle=css('--ink');g.lineWidth=2;g.stroke()};
+ if(sunFar)drawSun();
+ for(const q of Q){g.beginPath();q.p.forEach((v,i)=>{const s=pr(v[0],v[1],v[2]);i?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});g.closePath();g.fillStyle=q.c;g.fill();g.strokeStyle=q.c;g.lineWidth=.7;g.stroke()}
+ if(!sunFar)drawSun();
+ g.fillStyle=css('--muted');g.font='11px IBM Plex Mono,monospace';g.fillText('DRAG TO ROTATE · HEIGHT ×'+zx,10,h-8);
+}
+function rot(c){c.style.touchAction='none';c.style.cursor='grab';let d=null;c.onpointerdown=e=>{d=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!d)return;V.yaw+=(e.clientX-d[0])*.01;V.pitch=Math.max(.12,Math.min(1.45,V.pitch+(e.clientY-d[1])*.008));d=[e.clientX,e.clientY];redraw()};c.onpointerup=()=>d=null}
+function strip(c,R,P){const{x:g,w,h}=fit(c,34),per=w-PADL-PADR;
+ for(let px=0;px<per;px++){const u=px/per*P,L=R.L[Math.min(M-1,Math.floor(fr(u)*M))],v=Math.max(0,Math.min(1,L/2.2)),b=Math.round(255*Math.pow(v,1/2.2));g.fillStyle=`rgb(${b},${b},${b})`;g.fillRect(PADL+px,0,1.5,h)}}
+function plot(c,R,P,showT,ymax){const{x:g,w,h}=fit(c,170);ymax=ymax||2.2;const per=w-PADL-PADR,X=u=>PADL+u/P*per,Y=v=>h-22-v/ymax*(h-34);
+ const ink=css('--ink'),mu=css('--muted'),teal=css('--teal'),gold=css('--gold');
+ g.font='11px IBM Plex Mono,monospace';g.fillStyle=mu;g.strokeStyle=css('--line');g.lineWidth=1;
+ for(let v=0;v<=ymax+.01;v+=.5){g.beginPath();g.moveTo(PADL,Y(v));g.lineTo(w-PADR,Y(v));g.stroke();g.fillText(v.toFixed(1),8,Y(v)+4)}
+ for(let p=0;p<=P;p++)g.fillText(p+'',X(p)-3,h-6);
+ g.setLineDash([]);
+ if(showT){g.strokeStyle=ink;g.setLineDash([6,5]);g.lineWidth=2;g.beginPath();for(let i=0;i<=M*P;i++){const u=i/M,v=target(u);i?g.lineTo(X(u),Y(v)):g.moveTo(X(u),Y(v))}g.stroke();g.setLineDash([])}
+ g.strokeStyle=teal;g.lineWidth=2.5;g.beginPath();for(let i=0;i<M*P;i++){const u=(i+.5)/M,v=R.L[i%M];i?g.lineTo(X(u),Y(v)):g.moveTo(X(u),Y(v))}g.stroke()}
+// ---------- 3D view (extruded height field, painter's algorithm)
+function scene3d(c,sf,R,o){
+ const{x:g,w,h}=fit(c,o.h||330);g.clearRect(0,0,w,h);
+ const P=o.P,D=1,zx=o.zx,base=-.3,yaw=.62,pitch=.6,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(X,Y,Z)=>[X*cy-Y*sy,-(Z*cp+(X*sy+Y*cy)*sp)];
+ let sun=null;if(o.light!=null){const a=o.light*Math.PI/180,e=o.el*Math.PI/180,L=P*.9;sun=[P/2+L*Math.cos(e)*Math.cos(a),D/2+L*Math.cos(e)*Math.sin(a),L*Math.sin(e)]}
+ const pts=[[0,0,base],[P,0,base],[0,D,base],[P,D,base],[0,0,.14*zx],[P,D,.14*zx],[P,0,.14*zx],[0,D,.14*zx]];if(sun)pts.push(sun);
+ const pp=pts.map(q=>pr(...q)),x0=Math.min(...pp.map(q=>q[0])),x1=Math.max(...pp.map(q=>q[0])),y0=Math.min(...pp.map(q=>q[1])),y1=Math.max(...pp.map(q=>q[1]));
+ const sc=Math.min((w-40)/(x1-x0),(h-30)/(y1-y0)),ox=(w-(x1-x0)*sc)/2,oy=(h-(y1-y0)*sc)/2;
+ const mp=(X,Y,Z)=>{const q=pr(X,Y,Z);return[ox+(q[0]-x0)*sc,oy+(q[1]-y0)*sc]};
+ const poly=(arr,fill,stroke,alpha)=>{g.beginPath();arr.forEach((q,i)=>{const m=mp(...q);i?g.lineTo(m[0],m[1]):g.moveTo(m[0],m[1])});g.closePath();g.globalAlpha=alpha||1;g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}g.globalAlpha=1};
+ const teal=css('--teal'),ink=css('--ink'),gold=css('--gold'),SEG=40,Ns=P*SEG;
+ for(let i=Ns-1;i>=0;i--){const u0=i/SEG,u1=(i+1)/SEG,v=Math.max(0,Math.min(1,R.L[Math.floor(fr((u0+u1)/2)*M)]/2.2)),t=Math.pow(v,.8);
+  const col='rgb('+Math.round(27+228*t)+','+Math.round(42+190*t)+','+Math.round(77+90*t)+')',z0=sf.h(u0)*zx,z1=sf.h(u1)*zx;
+  poly([[u0,0,z0],[u1,0,z1],[u1,D,z1],[u0,D,z0]],col,col)}
+ const fr1=[[0,0,base],[P,0,base]];for(let i=Ns;i>=0;i--)fr1.push([i/SEG,0,sf.h(i/SEG)*zx]);poly(fr1,teal,ink,.45);
+ poly([[0,0,base],[0,D,base],[0,D,sf.h(0)*zx],[0,0,sf.h(0)*zx]],teal,ink,.3);
+ if(sun){const s=mp(...sun);g.setLineDash([6,5]);g.strokeStyle=gold;g.lineWidth=1.6;[[.25,.2],[.5,.5],[.75,.8]].forEach(t=>{const a=mp(P*t[0],D*t[1],0);g.beginPath();g.moveTo(s[0],s[1]);g.lineTo(a[0],a[1]);g.stroke()});g.setLineDash([]);
+  g.fillStyle=gold;g.globalAlpha=.3;g.beginPath();g.arc(s[0],s[1],24,0,TAU);g.fill();g.globalAlpha=1;g.beginPath();g.arc(s[0],s[1],13,0,TAU);g.fillStyle=gold;g.fill();g.strokeStyle=ink;g.lineWidth=2;g.stroke();g.fillStyle=css('--muted');g.font='12px IBM Plex Mono,monospace';g.fillText('LIGHT',s[0]+18,s[1]+4)}
+}
+const TH={};
+function gThumbs(){document.querySelectorAll('#g_opts canvas.thumb').forEach((c,i)=>{const k=KEYS[i];if(!TH[k]){const sf=surface(k,.12,0);TH[k]={sf,R:render(sf,200,38,60,true)}}scene3d(c,TH[k].sf,TH[k].R,{P:2,zx:2.2,h:64})})}
+function gReveal(){scene3d($('g_3d'),G.cur.sf,G.cur.R,{P:3,zx:2.2,light:G.cur.az,el:G.cur.el,h:330});cross($('g_cs'),G.cur.sf,G.cur.R,2,300,2)}
+// ---------- tabs
+function tab(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);redraw()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if($(t))tab(t)});
+// ---------- WATCH
+const T=18;let tt=0,playing=true,last=0;
+const smooth=u=>u*u*(3-2*u),FIT={az:140.7,el:14.56,k:21.6,A:.0336};
+function wState(t){let A=0,az=FIT.az,m='1 · A flat surface gives flat brightness. The target is a triangle wave.';
+ if(t>=3&&t<8){A=FIT.A*smooth((t-3)/5);m='2 · Add a gentle ripple. Tilted facets catch more or less light.'}
+ else if(t>=8&&t<14){A=FIT.A;az=FIT.az+50*Math.sin((t-8)/6*TAU);m='3 · Move the light. The pattern slides and distorts.'}
+ else if(t>=14){A=FIT.A;m='4 · Fitted light direction: close to the triangle wave.'}
+ return{A,az,m}}
+function wDraw(){const s=wState(tt),sf=surface('sine',s.A,16),R=render(sf,s.az,FIT.el,FIT.k,true);
+ cross($('w_cs'),sf,R,2,300,6);strip($('w_st'),R,2);plot($('w_pl'),R,2,true);
+ $('w_msg').textContent=s.m;$('w_rm').innerHTML='RMSE vs target <b>'+rmse(R.L).toFixed(3)+'</b> · light az '+s.az.toFixed(0)+'°';$('w_sc').value=Math.round(tt*100)}
+function loop(ts){if(playing){if(last)tt=(tt+(ts-last)/1000)%T}last=ts;if($('watch').classList.contains('on'))wDraw();requestAnimationFrame(loop)}
+$('w_pp').onclick=()=>{playing=!playing;$('w_pp').textContent=playing?'Pause':'Play'};
+$('w_sc').oninput=e=>{tt=e.target.value/100;playing=false;$('w_pp').textContent='Play'};
+// ---------- GAME
+const G={n:0,ok:0,streak:0,cur:null,done:false},KEYS=['sine','square','saw','tri'];
+function gNew(){const shape=KEYS[Math.floor(Math.random()*4)],az=Math.random()*360,el=12+Math.random()*24;G.cur={shape,az,el};G.done=false;
+ const sf=surface(shape,.12,0),R=render(sf,az,el,40,true);G.cur.sf=sf;G.cur.R=R;
+ $('g_opts').innerHTML='';KEYS.forEach((k,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<canvas class="thumb"></canvas><span>'+(i+1)+' · '+NAMES[k]+'</span>';b.onclick=()=>gGuess(k);b.dataset.k=k;$('g_opts').appendChild(b)});gThumbs();
+ $('g_rev').style.display='none';$('g_next').disabled=true;$('g_info').textContent='';gDraw()}
+function gDraw(){if(!G.cur)return;strip($('g_st_c'),G.cur.R,3);plot($('g_pl'),G.cur.R,3,false,Math.max(2.2,Math.max(...G.cur.R.L)*1.1))}
+function gGuess(k){if(G.done)return;G.done=true;G.n++;const ok=k===G.cur.shape;if(ok){G.ok++;G.streak++}else G.streak=0;
+ document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.k===G.cur.shape)b.classList.add('right');else if(b.dataset.k===k)b.classList.add('wrong')});
+ $('g_sc').textContent=G.ok+' / '+G.n;$('g_st').textContent=G.streak;$('g_rev').style.display='block';$('g_next').disabled=false;
+ $('g_msg').textContent=(ok?'Correct. ':'Not quite. ')+'It was the '+NAMES[G.cur.shape].toLowerCase()+' surface, lit from azimuth '+G.cur.az.toFixed(0)+'°, elevation '+G.cur.el.toFixed(0)+'°.';
+ gReveal()}
+$('g_hint').onclick=()=>{$('g_info').textContent='Light: azimuth '+G.cur.az.toFixed(0)+'°, elevation '+G.cur.el.toFixed(0)+'°'};
+$('g_next').onclick=gNew;
+addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;if('1234'.includes(e.key))gGuess(KEYS[+e.key-1]);if(e.key==='n'||e.key==='N')gNew()});
+// ---------- EXPLORE
+const E={az:140.7,el:14.56,k:21.6};
+const kOf=v=>v==0?0:Math.round(Math.pow(10,v/50)*10)/10;
+function eDraw(){const shape=$('e_sh').value,A=$('e_a').value/100,sh=$('e_shd').checked,kap=kOf(+$('e_k').value);
+ $('e_azv').textContent=E.az.toFixed(0)+'°';$('e_elv').textContent=E.el.toFixed(0)+'°';$('e_kv').textContent=kap;$('e_av').textContent=A.toFixed(2);
+ const sf=surface(shape,A,0),R=render(sf,E.az,E.el,kap,sh),tg=$('e_tg').checked;
+ cross($('e_cs'),sf,R,2,320,2);strip($('e_st'),R,2);plot($('e_pl'),R,2,tg,Math.max(2.2,Math.max(...R.L)*1.1));
+ let mn=1e9,mx=-1e9;for(const v of R.L){mn=Math.min(mn,v);mx=Math.max(mx,v)}
+ $('e_rm').innerHTML='Contrast <b>'+(mx+mn?((mx-mn)/(mx+mn)).toFixed(2):'0')+'</b> · RMSE vs target <b>'+rmse(R.L).toFixed(3)+'</b> · target contrast 0.60';dial()}
+function dial(){const c=$('e_dial'),{x:g,w,h}=fit(c,200),cx=w/2,cy=h/2,R=w/2-14;g.clearRect(0,0,w,h);
+ g.strokeStyle=css('--line');g.lineWidth=1.5;[1,.66,.33].forEach(f=>{g.beginPath();g.arc(cx,cy,R*f,0,TAU);g.stroke()});
+ g.beginPath();g.moveTo(cx-R,cy);g.lineTo(cx+R,cy);g.moveTo(cx,cy-R);g.lineTo(cx,cy+R);g.stroke();
+ g.fillStyle=css('--muted');g.font='11px IBM Plex Mono,monospace';g.fillText('right',w-36,cy-5);g.fillText('left',4,cy-5);
+ const r=(90-E.el)/90*R,px=cx+r*Math.cos(E.az*Math.PI/180),py=cy-r*Math.sin(E.az*Math.PI/180);
+ g.strokeStyle=css('--gold');g.lineWidth=2;g.setLineDash([4,4]);g.beginPath();g.moveTo(cx,cy);g.lineTo(px,py);g.stroke();g.setLineDash([]);
+ g.fillStyle=css('--gold');g.beginPath();g.arc(px,py,11,0,TAU);g.fill();g.strokeStyle=css('--ink');g.lineWidth=2;g.stroke()}
+function dialSet(ev){const c=$('e_dial'),b=c.getBoundingClientRect(),cx=b.width/2,cy=b.height/2,R=b.width/2-14,x=ev.clientX-b.left-cx,y=cy-(ev.clientY-b.top);
+ let az=Math.atan2(y,x)*180/Math.PI;if(az<0)az+=360;E.az=az;E.el=Math.max(3,Math.min(88,90-Math.hypot(x,y)/R*90));sync()}
+function sync(){$('e_az').value=E.az;$('e_el').value=E.el;eDraw()}
+let drag=false;const dc=$('e_dial');dc.onpointerdown=e=>{drag=true;dc.setPointerCapture(e.pointerId);dialSet(e)};dc.onpointermove=e=>{if(drag)dialSet(e)};dc.onpointerup=()=>drag=false;
+$('e_az').oninput=e=>{E.az=+e.target.value;eDraw()};$('e_el').oninput=e=>{E.el=+e.target.value;eDraw()};
+['e_sh','e_k','e_a','e_tg','e_shd'].forEach(i=>$(i).oninput=eDraw);
+$('e_k').value=Math.round(50*Math.log10(21.6/10)+50);$('e_a').value=12;$('e_az').value=E.az;$('e_el').value=E.el;
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==='fit'){E.az=140.7;E.el=14.56;$('e_k').value=Math.round(50*Math.log10(2.16)+50);$('e_a').value=3;$('e_sh').value='sine'}
+ if(p==='top'){E.az=0;E.el=85}if(p==='graze'){E.az=180;E.el=6}sync()});
+function redraw(){if($('watch').classList.contains('on'))wDraw();if($('play').classList.contains('on'))gDraw();if($('explore').classList.contains('on'))eDraw();if($('play').classList.contains('on')){gThumbs();if(G.done)gReveal()}}
+addEventListener('resize',redraw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+['w_cs','g_cs','e_cs'].forEach(i=>rot($(i)));gNew();const h0=location.hash.slice(1);if($(h0))tab(h0);else redraw();requestAnimationFrame(loop);
+</script></body></html>
