@@ -7,7 +7,9 @@ In the square-wave illusion ([Leguire, Blake, and Sloane, 1981](https://doi.org/
 ## Main result
 
 Within the simulated model, a shallow, smooth corrugation reproduces the target closely. The free-surface candidate with 32 vertices has the lowest reported error on the common fixed target (RMSE 0.02110); it is a one-seed resolution search, not a claim of a global optimum. The rounded near-sinusoidal model is close (0.02316). Square-like geometries fit less closely. `config.json` keeps 16 segments as the common baseline for the primary model-family comparison; the 32-segment fit is a one-seed resolution-sensitivity check, so it is reported separately rather than treated as the fully repeated primary fit.
-An interactive demonstration of the project — "Light Lab" — can be found in the following link.
+
+Additionally, an *interactive demonstration* of the project — **"Light Lab"** — can be found in the following link.
+
 https://inspiring-beijinho-3708c0.netlify.app/#watch 
 
 ![All model fits against the common fixed target](results/figures/8_fixed_target_comparison.png)
